@@ -1,0 +1,366 @@
+# Sesión 10: Usabilidad. Estilización Avanzada y Diseño de Interfaces con Tailwind CSS
+
+
+
+Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Con esta tecnología obtenemos layouts **responsive, animaciones y componentes estilizados**.
+
+Finalmente usaremos herramientas automatizadas para el diseño.
+
+[← Volver al Índice](../README.md#5-distribución-temporal-y-contenidos-s00s13)
+
+---
+
+> 💻 **Código:** [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/) (+ demos en [`repos/04-react-avanzado`](../repos/04-react-avanzado/))
+
+> 🧱 **Ejemplo corriendo — esta sesión estiliza la AppCine del [apunte 16](apuntes/s06/16_React_Creacion_de_Componentes_Personalizados.md).** La app CRUD de `repos/02-react-ejemplo-pelis-componentes` se rehace con **Tailwind CSS** y las pautas de usabilidad en [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/). No cambia la lógica (json-server + `fetch`): solo los estilos y los estados de feedback.
+
+| Qué cambia en S10 | Antes (S06 · `pelis-componentes`) | Ahora (S10 · `pelis-tailwind`) |
+|---|---|---|
+| **Estilos** | `style={{ ... }}` inline | Clases Tailwind (`bg-*`, `text-*`, `rounded-*`…) |
+| **Layout** | `max-width` simple | `max-w-5xl`, cabecera de marca, secciones |
+| **Tabla** | Borde negro 1px | Tarjeta con sombra, cabecera `bg-slate-50`, filas zebra |
+| **Género** | Color inline | Badge con contraste AA (`rounded-full`) |
+| **Feedback** | Botón estático | Hover, `transition-colors`, `disabled`, `aria-busy` |
+| **Accesibilidad** | `aria-label` en modal | `role="dialog"`, `scope="col"`, `role="alert"`, foco visible |
+| **Responsive** | — | `flex-wrap`, `grid` 1→2 columnas, tabla con scroll |
+
+> 📌 **Sesión independiente:** se puede impartir **justo después de S06**, antes de S08 (Tauri). Solo necesita React (S04–S06) y un CRUD que estilizar: la propia AppCine del apunte 16. El repo `04-react-avanzado` se usa aquí **solo** para los demos `src/styles/*` (autosuficientes); su `App.tsx`/`crud.tsx` pertenecen a S07 (estado global) y S09 (CRUD con `invoke`) y **no se necesitan** en esta sesión.
+
+
+---
+
+## De `pelis-componentes` a `pelis-tailwind`: paso a paso
+
+El repo `pelis-tailwind` es la misma app de [`pelis-componentes`](../repos/02-react-ejemplo-pelis-componentes/) — los mismos 8 componentes y la misma lógica (json-server + `fetch`) — con los estilos inline convertidos a **Tailwind CSS**. Esto es lo que se hizo, paso a paso:
+
+**Paso 0 · Punto de partida.** Copiar la app de `pelis-componentes`: `App.tsx`, `api.ts`, `tipos.ts`, `colorGenero.ts` y los componentes (`Boton`, `Buscador`, `Modal`, `PeliculaForm`, `PeliculaRow`, `PeliculaTable`, `Spinner`, `TablaGenerica`), todos con `style={{ ... }}` inline.
+
+**Paso 1 · Instalar Tailwind v4.** No hace falta `tailwind.config.js` ni `postcss.config.js`: basta el plugin de Vite.
+
+```bash
+npm install -D tailwindcss @tailwindcss/vite
+```
+
+```ts
+// vite.config.ts
+import tailwindcss from "@tailwindcss/vite";
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+```
+
+```css
+/* src/index.css (nuevo) */
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+  }
+}
+```
+
+Y se importa en `main.tsx`:
+
+```tsx
+import "./index.css";
+```
+
+**Paso 2 · Convertir estilos inline → clases, componente a componente.** El patrón general: cada `Record<Variante, CSSProperties>` pasa a `Record<Variante, string>` con clases, y cada `style={{ ... }}` a `className`:
+
+| Fichero | Antes (inline) | Ahora (Tailwind) |
+|---|---|---|
+| `colorGenero.ts` | `COLORES_GENERO` (colores hex) + `colorDeGenero()` | `CLASES_GENERO` (clases de badge con contraste AA) + `claseDeGenero()` |
+| `Boton.tsx` | `Record<Variante, CSSProperties>`, prop `style` | `Record<Variante, string>`, prop `className`, `transition-colors` + `focus-visible:outline-*`, spinner `animate-spin` con `cargando` |
+| `Spinner.tsx` | `<p role="status">Cargando…</p>` | spinner `animate-spin` con `role="status"` + `aria-live="polite"` |
+| `Modal.tsx` | overlay/panel con `style` | `fixed inset-0 bg-slate-900/60` + panel `rounded-xl shadow-2xl`, `role="dialog"`, `aria-modal` |
+| `PeliculaRow.tsx` | género pintado con `style={{ color: ... }}` | badge `rounded-full` con `claseDeGenero()` |
+| `PeliculaTable.tsx` / `TablaGenerica.tsx` | `<table>` con borde | tarjeta `rounded-xl shadow-sm`, cabecera `bg-slate-50`, filas zebra, `scope="col"`, envoltorio `overflow-x-auto` |
+| `PeliculaForm.tsx` | `<label>` envolvente | `label htmlFor` + clase común `CAMPO`, grid `grid-cols-1 sm:grid-cols-2`, errores `role="alert"`, `noValidate` |
+| `PeliculaCard.tsx` | tarjeta inline (`CAJA` en columna) + rejilla grid en `App` | caja `rounded-lg border p-4 shadow-sm`, badge con `claseDeGenero()` + `self-start`, rejilla `grid gap-4 sm:grid-cols-2 lg:grid-cols-3` |
+
+**Paso 3 · Layout de la pantalla.** `App.tsx` pasa de `<main style={{ ... }}>` a una página con cabecera, contenedor centrado y secciones etiquetadas:
+
+```tsx
+<div className="min-h-screen bg-slate-100 text-slate-900">
+  <header className="border-b border-slate-200 bg-white shadow-sm">{/* marca */}</header>
+  <main className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
+    <section aria-label="Acciones" className="flex flex-wrap items-center gap-3">
+      <Buscador onBuscar={setBusqueda} />
+      {/* botones */}
+    </section>
+    {/* error (role="alert"), listado, resumen */}
+  </main>
+</div>
+```
+
+**Paso 4 · Accesibilidad y pautas de usabilidad.** Además de las clases, se añaden los atributos que aplican las pautas: `role="dialog"`/`aria-modal` en el Modal, `role="alert"` en los errores, `scope="col"` en las cabeceras de tabla, `aria-describedby` en la ayuda del formulario, `aria-hidden` en lo decorativo y foco visible con `focus-visible:outline-*`.
+
+**Paso 5 · Ejecutar y verificar.** Dos terminales: `npm run api` (json-server en `http://localhost:3000/peliculas`) y `npm run dev` (Vite en `http://localhost:5176`); además `tsc --noEmit` sin errores.
+
+---
+
+## Layouts y Diseño con Tailwind
+
+> 📦 **Este componente está en el repositorio:** `repos/04-react-avanzado/src/styles/Dashboard.tsx`
+
+```tsx
+function DashboardLayout() {
+    return (
+        <div className="min-h-screen bg-gray-50">
+            {/* Header */}
+            <header className="bg-white shadow-sm border-b">
+                <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+                    <h1 className="text-xl font-bold text-gray-800">Dashboard</h1>
+                    <nav className="flex gap-6">
+                        <a href="#" className="text-gray-600 hover:text-blue-600 transition">Inicio</a>
+                        <a href="#" className="text-gray-600 hover:text-blue-600 transition">Reportes</a>
+                        <a href="#" className="text-gray-600 hover:text-blue-600 transition">Configuracion</a>
+                    </nav>
+                </div>
+            </header>
+
+            {/* Grid de tarjetas */}
+            <main className="max-w-7xl mx-auto px-4 py-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <p className="text-sm text-gray-500">Usuarios</p>
+                        <p className="text-3xl font-bold text-gray-800">1,234</p>
+                        <p className="text-xs text-green-500 mt-2">+12% vs mes anterior</p>
+                    </div>
+                    <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+                        <p className="text-sm text-gray-500">Ventas</p>
+                        <p className="text-3xl font-bold text-gray-800">$45,678</p>
+                        <p className="text-xs text-red-500 mt-2">-3% vs mes anterior</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    );
+}
+
+export default DashboardLayout;
+```
+
+> 📦 **En el proyecto:** [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) usa el mismo esquema: `<header>` con `border-b` + `max-w-5xl`, `<main>` con `flex flex-col gap-6` y secciones con `aria-label`/`aria-labelledby`.
+
+## Responsive Design
+
+> 📦 **Este componente está en el repositorio:** `repos/04-react-avanzado/src/styles/Navbar.tsx`
+
+```tsx
+import { useState } from 'react';
+
+function ResponsiveNav() {
+    const [menuAbierto, setMenuAbierto] = useState(false);
+
+    return (
+        <nav className="bg-gray-800 text-white">
+            <div className="max-w-7xl mx-auto px-4">
+                <div className="flex items-center justify-between h-16">
+                    <span className="text-xl font-bold">Logo</span>
+
+                    {/* Menu desktop */}
+                    <div className="hidden md:flex space-x-8">
+                        <a href="#" className="hover:text-blue-400 transition">Inicio</a>
+                        <a href="#" className="hover:text-blue-400 transition">Servicios</a>
+                        <a href="#" className="hover:text-blue-400 transition">Contacto</a>
+                    </div>
+
+                    {/* Boton hamburguesa (movil) */}
+                    <button className="md:hidden" onClick={() => setMenuAbierto(!menuAbierto)}>
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                                d={menuAbierto ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+                        </svg>
+                    </button>
+                </div>
+
+                {/* Menu movil */}
+                {menuAbierto && (
+                    <div className="md:hidden pb-4 space-y-2">
+                        <a href="#" className="block px-3 py-2 rounded hover:bg-gray-700">Inicio</a>
+                        <a href="#" className="block px-3 py-2 rounded hover:bg-gray-700">Servicios</a>
+                        <a href="#" className="block px-3 py-2 rounded hover:bg-gray-700">Contacto</a>
+                    </div>
+                )}
+            </div>
+        </nav>
+    );
+}
+
+export default ResponsiveNav;
+```
+
+> 📦 **En el proyecto:** la barra de acciones de [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) usa `flex flex-wrap`, el formulario de [`PeliculaForm.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/PeliculaForm.tsx) pasa de 1 a 2 columnas con `sm:grid-cols-2`, y la tabla de [`PeliculaTable.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/PeliculaTable.tsx) se desplaza con `overflow-x-auto`.
+
+## Animaciones y Transiciones
+
+> 📦 **Este componente (y el `Badge` que se usa debajo) está en el repositorio:** `repos/04-react-avanzado/src/styles/Animations.tsx`
+
+```tsx
+import { useState } from 'react';
+
+function AnimacionesEjemplo() {
+    const [visible, setVisible] = useState(false);
+
+    return (
+        <div className="space-y-8 p-8">
+
+            {/* Transicion de opacidad */}
+            <button onClick={() => setVisible(!visible)}
+                className="bg-blue-500 text-white px-4 py-2 rounded">
+                Toggle
+            </button>
+            <div className={`transition-opacity duration-500 ${visible ? "opacity-100" : "opacity-0"}`}>
+                <p className="bg-blue-100 p-4 rounded">Contenido con fade</p>
+            </div>
+
+            {/* Escala al hover */}
+            <div className="flex gap-4">
+                <div className="w-24 h-24 bg-red-400 rounded-lg
+                    transition-transform duration-300 hover:scale-110
+                    hover:shadow-xl cursor-pointer">
+                </div>
+                <div className="w-24 h-24 bg-green-400 rounded-lg
+                    transition-all duration-300 hover:rotate-12
+                    hover:shadow-xl cursor-pointer">
+                </div>
+                <div className="w-24 h-24 bg-purple-400 rounded-lg
+                    transition-all duration-300 hover:skew-x-6
+                    hover:shadow-xl cursor-pointer">
+                </div>
+            </div>
+
+            {/* Animacion con keyframes (via Tailwind config) */}
+            <div className="animate-bounce bg-yellow-400 w-16 h-16 rounded-full
+                flex items-center justify-center text-white font-bold">
+                Bounce
+            </div>
+
+            {/* Spinner personalizado */}
+            <div className="animate-spin rounded-full h-12 w-12
+                border-b-2 border-blue-500 mx-auto"></div>
+        </div>
+    );
+}
+```
+
+> 📦 **En el proyecto:** [`Boton.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/Boton.tsx) usa `transition-colors` + `focus-visible:outline-*`; [`Spinner.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/Spinner.tsx) usa `animate-spin` con `role="status"`; las filas de [`PeliculaRow.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/PeliculaRow.tsx) tienen `hover:bg-blue-50/70 transition-colors`.
+
+## Componentes con Estilos Condicionales
+
+```tsx
+function Badge({ estado }: { estado: "activo" | "inactivo" | "pendiente" }) {
+    const colores = {
+        activo: "bg-green-100 text-green-800 border-green-300",
+        inactivo: "bg-red-100 text-red-800 border-red-300",
+        pendiente: "bg-yellow-100 text-yellow-800 border-yellow-300",
+    };
+
+    return (
+        <span className={`inline-flex items-center px-3 py-1 rounded-full
+            text-sm font-medium border ${colores[estado]}`}>
+            <span className={`w-2 h-2 rounded-full mr-2
+                ${estado === "activo" ? "bg-green-500" :
+                  estado === "inactivo" ? "bg-red-500" : "bg-yellow-500"}`}>
+            </span>
+            {estado}
+        </span>
+    );
+}
+
+export { AnimacionesEjemplo, Badge };
+
+// Uso
+<Badge estado="activo" />
+<Badge estado="pendiente" />
+<Badge estado="inactivo" />
+```
+
+> 📦 **En el proyecto:** [`colorGenero.ts`](../repos/02-react-ejemplo-pelis-tailwind/src/colorGenero.ts) mapea cada género a clases Tailwind y [`PeliculaRow.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/PeliculaRow.tsx) las aplica como badge; [`Boton.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/Boton.tsx) hace lo mismo con variantes y tamaños.
+
+---
+
+## Usabilidad y Pautas de Diseño
+
+Antes de escribir una sola línea de Tailwind hay que pensar en el usuario. La **usabilidad** determina lo fácil e intuitivo que resulta usar una interfaz, y las **pautas de diseño** son las reglas que garantizan interfaces claras, consistentes y accesibles.
+
+Las siguientes pautas NO son ni las únicas ni las mejores: se pueden detallar, personalizar y organizar de distintas formas: 
+
+- **Consistencia:** mantener los mismos patrones, colores, tipografías y comportamientos en toda la aplicación.
+- **Jerarquía visual:** destacar la información importante con tamaño, color y espacio.
+- **Feedback:** toda acción del usuario debe tener respuesta visible (hover, transiciones, mensajes, estados de carga).
+- **Accesibilidad:** contraste suficiente, tamaños legibles, soporte de teclado y textos alternativos.
+- **Simplicidad:** evitar sobrecargar las pantallas; menos elementos, menos errores.
+- **Responsive:** adaptar el diseño a distintos tamaños de pantalla.
+
+Más adelante volveremos a estas pautas.
+
+> 📦 **En el proyecto:** [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) aplica las seis pautas: paleta consistente (slate/blue), jerarquía (título → secciones → tabla), feedback (hover, spinner, `role="alert"`), foco visible (`focus-visible:outline-*`), simplicidad (una acción primaria por zona) y responsive (`flex-wrap`, `grid`, `overflow-x-auto`).
+
+---
+
+## Agente de Programación: OPENCODE
+
+**OpenCode** es un agente de programación de código abierto que se ejecuta en la terminal: entiende el código del proyecto, propone cambios y los aplica (o solo los propone, según el modo). Se lanza desde la carpeta del proyecto con el comando `opencode` y se conecta al proveedor de IA con `/connect`.
+
+**Instalación en Windows** (no hay soporte para gestores de paquetes de Windows):
+
+```bash
+npm install -g @opencode/cli
+```
+
+Alternativa: descargar el binario standalone x64 desde [opencode.ai](https://opencode.ai) y añadirlo al `PATH`.
+
+**Instalación en Linux:**
+
+```bash
+curl -fsSL https://opencode.ai/v2/install | bash
+```
+
+Alternativa: `npm install -g @opencode/cli`.
+
+**Comandos básicos:**
+
+| Comando | Descripción |
+|---|---|
+| `opencode` | Arranca el agente en la carpeta del proyecto. |
+| `TAB` | Alterna entre el modo **Plan** (propone cambios, no escribe) y el modo **Build** (aplica los cambios al código). |
+| `/init` | Genera el fichero `AGENTS.md` con las instrucciones y el contexto del proyecto (estructura, convenciones, reglas). |
+| `/models` | Lista los modelos disponibles y permite cambiar entre ellos. |
+| `/compact` | Resume la conversación para liberar contexto cuando esta se hace muy larga. |
+
+---
+
+## DISEÑO ÁGIL DE GUI - Práctica
+
+Práctica guiada de diseño ágil apoyada en el agente de programación:
+
+- Antes de hacer nada, **ENSEÑAR el miniproyecto personalizado de CRUD, funcionando y sin diseño** (el profesor ha de marcar que todo funciona sin NINGÚN TIPO DE DISEÑO).
+- A partir de ahí, realizar una copia del proyecto. Crear un fichero `usabilidad_nombrealumno.md` en la raiz del proyecto. 
+- A partir de la lista de PAUTAS de más arriba: 1) Comprender 2) Ampliar detallando y 3) Personalizar aplicando al miniproyecto. 
+- Añadir las reglas de diseño y usabilidad del proyecto al fichero `usabilidad_nombrealumno.md`. 
+- Utilizar **opencode** para que lo **interprete y siga ese fichero** para generar el diseño.
+
+El fichero `usabilidad_nombrealumno.md` ha de tener obligatoriamente estas reglas:
+
+```md
+- Aplica etiquetas de diseño al proyecto de esta carpeta mediante la última versión de TailWindCSS.
+- Aplica las siguientes reglas de usabilidad y pautas de diseño:
+- regla1
+- regla2
+...
+- reglan
+```
+**EVALUACIÓN**: 
+- Crear un repositorio en GIT y añadir al profesor como colaborador. Crear 2 carpetas: `Miniproyecto_CRUD` y `Miniproyecto_CRUD_Tailwind` y un fichero de texto sencillo con: DOMINIO, campos y tipos utilizados.
+- Habrá 2 entregas: A y B. 
+- A) Es **OBLIGATORIO ENSEÑAR, DEFENDER y ENTREGAR el miniproyecto personalizado de CRUD, funcionando y sin diseño**. Este proyecto irá a la carpeta `MiniProyecto_CRUD`.
+- Para esta práctica se evaluará el resultado, comprobando si se ha aplicado el patrón de diseño al dominio escogido por el alumno. 
+- Este repositorio se descargará de GIT el día de la entrega. Si no se ha compartido (vía colaboración) o no hay nada en dicha carpeta, como mucho se podrá obtener un APTO en la siguiente entrega. Se necesita comprobar la evolución y defensa del trabajo.
+- Se da una semana desde que se impartan estos apuntes
+- B) Una vez DEFENDIDA, se podrá entregar el miniproyecto con diseño más el fichero utilizado para ello: `usabilidad_nombrealumno.md`. Este proyecto irá a la carpeta `MiniProyecto_CRUD_Tailwind`. 
+- La parte B de la práctica no consiste en evaluar el resultado, sino *la forma de pedir que se haga*. Un fichero prácticamente vacío de reglas, sin ninguna indicación, con el texto "Haz el diseño" (o similares), implicará la obtención de un  NO APTO en esta práctica, no superando el RA asociado a este tema.
+
+[Índice](../README.md#5-distribución-temporal-y-contenidos-s00s13) [S0](sesion00.md) [S1](sesion01.md) [S2](sesion02.md) [S3](sesion03.md) [S4](sesion04.md) [S5](sesion05.md) [S6](sesion06.md) [S7](sesion07.md) [S8](sesion08.md) [S9](sesion09.md) [S10](sesion10.md) [S11](sesion11.md) [S12](sesion12.md) [S13](sesion13.md)

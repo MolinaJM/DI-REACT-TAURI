@@ -69,7 +69,7 @@ export function Boton({children,variante = "primary",tamano = "md",icono,cargand
     </button>
   );
 }
-
+//JMM. Instancia de dominio
 export function BarraBotones() {
   return (
     <div>
