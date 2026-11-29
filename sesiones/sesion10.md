@@ -295,6 +295,8 @@ Las siguientes pautas NO son ni las únicas ni las mejores: se pueden detallar, 
 - **Simplicidad:** evitar sobrecargar las pantallas; menos elementos, menos errores.
 - **Responsive:** adaptar el diseño a distintos tamaños de pantalla.
 
+De hecho, podemos ver un ejemplo de pautas de diseño web/escritorio en los **apuntes de Moodle**.
+
 Más adelante volveremos a estas pautas.
 
 > 📦 **En el proyecto:** [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) aplica las seis pautas: paleta consistente (slate/blue), jerarquía (título → secciones → tabla), feedback (hover, spinner, `role="alert"`), foco visible (`focus-visible:outline-*`), simplicidad (una acción primaria por zona) y responsive (`flex-wrap`, `grid`, `overflow-x-auto`).
