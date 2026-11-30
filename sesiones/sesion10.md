@@ -2,19 +2,19 @@
 
 Nos olvidamos momentáneamente de la funcionalidad y nos centramos en el **DISEÑO**.
 
-Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Es una tecnología tipo CSS con la que obtenemos layouts **responsive, animaciones y componentes estilizados**.
+***Históricamente Diseño = CSS** peeero: **CSS acarrea problemas**: Exige crear y aplicar nombres de clases, pseudoclases y demás, genera hojas de estilo enormes, no quita lo que no se use y además puede provocar conflictos entre reglas. **Tailwind** soluciona esto, optimizando al máximo la CSS, pero el *precio a pagar es un HTML lleno de clases*.
 
-El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura y ventajas. No escribiremos nada a mano,  usaremos herramientas automatizadas para el diseño. De todas formas se puede consultar la doc oficial desde: https://tailwindcss.com/ 
+Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Es una Framework CSS basado en **clase atómicas** (1 clase se encarga de  1 única cosa visual) con el que obtenemos layouts **responsive, animaciones y componentes estilizados**. Ej: clase atómica: pt-4 significa padding-top y el 4 es 1rem (16 píxeles).
 
-Ventajas de Tailwind CSS vs CSS normal:
+En concreto, **Tailwind es mejor** porque:
 
 - **Ponemos el estilo directamente en la etiqueta**: En vez de crear otro archivo aparte e inventarnos nombres para cada caja o botón, vamos pegando piezas cortas de diseño (flex, p-4, text-blue-500) justo donde está el elemento. Así vemos de un vistazo qué pinta tiene.
 
-- **Trabajamos más rápido y sin líos**: Ya trae medidas, espacios y colores pensados para encajar entre sí, y deja cambiar cosas según el tamaño de pantalla o al pasar el ratón por encima, todo *SIN que unas reglas pisen a otras por accidente*.
+- **Trabajamos más rápido y sin líos**: Ya trae medidas, espacios y colores pensados para encajar entre sí, son las clases ATÓMICAS, todo *SIN que unas reglas pisen a otras por accidente*.
 
-- **Archivo final limpio y ligero**: Al preparar la web para publicarla, guarda *solo las piezas que de verdad usamos* y deja fuera lo que sobra, para que la página cargue más ligera.
+- **Archivo final limpio y ligero**: Al preparar la web para publicarla, el motor JIT guarda *solo las piezas que de verdad usamos* (y no la CSS entera como pasaba antiguamente). Deja fuera lo que sobra, para que la página cargue más ligera.
 
-
+El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura y ventajas. No escribiremos nada a mano, usaremos herramientas automatizadas para el diseño. De todas formas, si alguien tiene curiosidad, se puede consultar la doc oficial desde: https://tailwindcss.com/ 
 
 En esta sesión usamos una versión estilizada de la AppCine del los [apuntes 16](apuntes/s06/16_React_Creacion_de_Componentes_Personalizados.md).** La app CRUD de `repos/02-react-ejemplo-pelis-componentes` se rehace con **Tailwind CSS** y las pautas de usabilidad en [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/).  
 
@@ -82,7 +82,7 @@ Y se importa en `main.tsx`:
 import "./index.css";
 ```
 
-**Paso 2 · Convertir estilos inline → clases, componente a componente.** El patrón general: cada `Record<Variante, CSSProperties>` (utilizado por ejemplo en Boton.tsx para registrar las VARIANTES de botón) pasa a `Record<Variante, string>` con clases, y cada `style={{ ... }}` a `className`:
+**Paso 2 · Convertir estilos inline → clases, componente a componente.** El patrón general: cada `Record<Variante, CSSProperties>` (utilizado por ejemplo en Boton.tsx para registrar las VARIANTES de botón) pasa a `Record<Variante, string>` con clases, y cada `style={{ ... }}` a `className` (preferimos usar `className` en vez de `class` (aunque se lo tragaría) pero la segunda también se usa para generar objetos en JS).
 
 | Fichero | Antes (inline) | Ahora (Tailwind) |
 |---|---|---|
