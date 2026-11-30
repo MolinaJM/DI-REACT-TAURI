@@ -4,38 +4,51 @@
 
 Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Con esta tecnología obtenemos layouts **responsive, animaciones y componentes estilizados**.
 
-Finalmente usaremos herramientas automatizadas para el diseño.
+El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura y ventajas. No escribiremos nada a mano,  usaremos herramientas automatizadas para el diseño. De todas formas se puede consultar la doc oficial desde: https://tailwindcss.com/ 
 
-[← Volver al Índice](../README.md#5-distribución-temporal-y-contenidos-s00s13)
+Ventajas de Tailwind CSS vs CSS normal:
 
----
+- **Ponemos el estilo directamente en la etiqueta**: En vez de crear otro archivo aparte e inventarnos nombres para cada caja o botón, vamos pegando piezas cortas de diseño (flex, p-4, text-blue-500) justo donde está el elemento. Así vemos de un vistazo qué pinta tiene.
 
-> 💻 **Código:** [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/) (+ demos en [`repos/04-react-avanzado`](../repos/04-react-avanzado/))
+- **Trabajamos más rápido y sin líos**: Ya trae medidas, espacios y colores pensados para encajar entre sí, y deja cambiar cosas según el tamaño de pantalla o al pasar el ratón por encima, todo *SIN que unas reglas pisen a otras por accidente*.
 
-> 🧱 **Ejemplo corriendo — esta sesión estiliza la AppCine del [apunte 16](apuntes/s06/16_React_Creacion_de_Componentes_Personalizados.md).** La app CRUD de `repos/02-react-ejemplo-pelis-componentes` se rehace con **Tailwind CSS** y las pautas de usabilidad en [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/). No cambia la lógica (json-server + `fetch`): solo los estilos y los estados de feedback.
+- **Archivo final limpio y ligero**: Al preparar la web para publicarla, guarda *solo las piezas que de verdad usamos* y deja fuera lo que sobra, para que la página cargue más ligera.
+
+
+
+En esta sesión usamos una versión estilizada de la AppCine del los [apuntes 16](apuntes/s06/16_React_Creacion_de_Componentes_Personalizados.md).** La app CRUD de `repos/02-react-ejemplo-pelis-componentes` se rehace con **Tailwind CSS** y las pautas de usabilidad en [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/).  
+
+Además, veremos parte de un repositorio perteneciente a sesiones posteriores  [`repos/04-react-avanzado`](../repos/04-react-avanzado/)). Es IMPORTANTE señalar que ese repositorio contiene conceptos que aún no se han visto, como `React Router`. Solo lo consultaremos para comprobar el uso de 4 componentes visuales: NavBar, DashBoard, Badges y Animaciones.
+
+No cambia la lógica (json-server + `fetch`): solo los estilos.
 
 | Qué cambia en S10 | Antes (S06 · `pelis-componentes`) | Ahora (S10 · `pelis-tailwind`) |
 |---|---|---|
-| **Estilos** | `style={{ ... }}` inline | Clases Tailwind (`bg-*`, `text-*`, `rounded-*`…) |
-| **Layout** | `max-width` simple | `max-w-5xl`, cabecera de marca, secciones |
-| **Tabla** | Borde negro 1px | Tarjeta con sombra, cabecera `bg-slate-50`, filas zebra |
-| **Género** | Color inline | Badge con contraste AA (`rounded-full`) |
-| **Feedback** | Botón estático | Hover, `transition-colors`, `disabled`, `aria-busy` |
-| **Accesibilidad** | `aria-label` en modal | `role="dialog"`, `scope="col"`, `role="alert"`, foco visible |
-| **Responsive** | — | `flex-wrap`, `grid` 1→2 columnas, tabla con scroll |
+| **Estilos** | Estilos escritos directamente en cada componente (`style={{ ... }}`) | Clases Tailwind (`bg-*`, `text-*`, `rounded-*`…) |
+| **Layout** | Sin estructura de página: todo fluye de arriba a abajo | Cabecera de marca, secciones y ancho máximo (`max-w-5xl`) |
+| **Tabla** | Borde negro simple | Tarjeta con sombra, cabecera gris oscura (`bg-slate-200`) y filas alternadas en azul claro (*zebra*) |
+| **Género** | Color inline según el género | Badge con buen contraste y forma redondeada |
+| **Feedback** | Botón estático, sin estados visuales | Hover, transición de color, estado deshabilitado y `aria-busy` |
+| **Accesibilidad** | Solo `aria-label` en el modal, que por sí sola no hace nada salvo indicar "Abriendo modal" | `role="dialog"`(indicando que es ventana de diálogo), `scope="col"` (columna), `role="alert"` (mensaje de alerta) y foco visible al navegar con teclado |
+| **Responsive** | Se adapta un poco: los botones de fila "salen" a otra línea y las tarjetas se apilan solas, pero la tabla no tiene scroll y puede desbordarse en pantallas estrechas (móvil) | `flex-wrap` (contenedor flexible que hace saltar elementos a siguiente línea), `grid` 1→2→3 columnas con breakpoints (puntos de corte según ancho pantalla y a partir del cual hace saltar de un diseño a otro: 1 columna en pantallas estrechas (sm-móvil), 2 columnas en medianas (md-tablet) y 3 columnas en anchas (lg-escritorio)). Por último también usa tabla con scroll horizontal |
 
-> 📌 **Sesión independiente:** se puede impartir **justo después de S06**, antes de S08 (Tauri). Solo necesita React (S04–S06) y un CRUD que estilizar: la propia AppCine del apunte 16. El repo `04-react-avanzado` se usa aquí **solo** para los demos `src/styles/*` (autosuficientes); su `App.tsx`/`crud.tsx` pertenecen a S07 (estado global) y S09 (CRUD con `invoke`) y **no se necesitan** en esta sesión.
+> 📌 **Etiquetas ARIA:** Las etiquetas ARIA (role, aria-label, aria-busy, etc.) son atributos del HTML que explican a los lectores de pantalla qué función o estado tiene un elemento de la interfaz. No cambian el aspecto visual, pero ayudan a que personas con discapacidad visual o que usan teclado entiendan qué ocurre en la página.
 
+> 📌 **EMULACIÓN Responsive**: Desde la depuración de cualquier navegador, podemos ver cómo quedaría el diseño responsive en un dispositivo más pequeño. Ej: Firefox --> F12, y luego buscamos icono que representa tablet-móvil.
+
+> 📌 **Prueba Responsive**: A) Lanzar `pelis-componentes` y probar su respuesta al responsive ¿hay barra de scroll en tabla?.  Ahora lanzar `pelis-tailwind` y probar de nuevo.
+
+> 📌 **Prueba Narrador**: A) Lanzar `pelis-componentes` y probar su respuesta al narrador (Windows+Ctrl+Enter) Abrir el modal (Nueva Película) ¿Avisa de algo?. B) Ahora lanzar `pelis-tailwind` y probar de nuevo. 
 
 ---
 
-## De `pelis-componentes` a `pelis-tailwind`: paso a paso
+## ¿Cómo se hace? De `pelis-componentes` a `pelis-tailwind`: paso a paso
 
-El repo `pelis-tailwind` es la misma app de [`pelis-componentes`](../repos/02-react-ejemplo-pelis-componentes/) — los mismos 8 componentes y la misma lógica (json-server + `fetch`) — con los estilos inline convertidos a **Tailwind CSS**. Esto es lo que se hizo, paso a paso:
+El repo `pelis-tailwind` es la misma app que hemos visto pero con los estilos inline convertidos a **Tailwind CSS**. Esto es lo que se hizo, paso a paso:
 
-**Paso 0 · Punto de partida.** Copiar la app de `pelis-componentes`: `App.tsx`, `api.ts`, `tipos.ts`, `colorGenero.ts` y los componentes (`Boton`, `Buscador`, `Modal`, `PeliculaForm`, `PeliculaRow`, `PeliculaTable`, `Spinner`, `TablaGenerica`), todos con `style={{ ... }}` inline.
+**Paso 0 · Punto de partida.** Copy/Paste de la app de `pelis-componentes`
 
-**Paso 1 · Instalar Tailwind v4.** No hace falta `tailwind.config.js` ni `postcss.config.js`: basta el plugin de Vite.
+**Paso 1 · Instalar Tailwind v4.** Antiguamente había que configurar dos ficheros `tailwind.config.js` ni `postcss.config.js`. Hoy en día basta con utilizar el plugin de Vite.
 
 ```bash
 npm install -D tailwindcss @tailwindcss/vite
@@ -43,6 +56,7 @@ npm install -D tailwindcss @tailwindcss/vite
 
 ```ts
 // vite.config.ts
+// Se añade esto:
 import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -50,7 +64,9 @@ export default defineConfig({
 ```
 
 ```css
-/* src/index.css (nuevo) */
+/* src/index.css (nuevo) 
+Aplica a todo: Fondo gris claro, texto gris casi negro y suavizado de bordes
+*/
 @import "tailwindcss";
 
 @layer base {
@@ -66,18 +82,18 @@ Y se importa en `main.tsx`:
 import "./index.css";
 ```
 
-**Paso 2 · Convertir estilos inline → clases, componente a componente.** El patrón general: cada `Record<Variante, CSSProperties>` pasa a `Record<Variante, string>` con clases, y cada `style={{ ... }}` a `className`:
+**Paso 2 · Convertir estilos inline → clases, componente a componente.** El patrón general: cada `Record<Variante, CSSProperties>` (utilizado por ejemplo en Boton.tsx para registrar las VARIANTES de botón) pasa a `Record<Variante, string>` con clases, y cada `style={{ ... }}` a `className`:
 
 | Fichero | Antes (inline) | Ahora (Tailwind) |
 |---|---|---|
-| `colorGenero.ts` | `COLORES_GENERO` (colores hex) + `colorDeGenero()` | `CLASES_GENERO` (clases de badge con contraste AA) + `claseDeGenero()` |
-| `Boton.tsx` | `Record<Variante, CSSProperties>`, prop `style` | `Record<Variante, string>`, prop `className`, `transition-colors` + `focus-visible:outline-*`, spinner `animate-spin` con `cargando` |
-| `Spinner.tsx` | `<p role="status">Cargando…</p>` | spinner `animate-spin` con `role="status"` + `aria-live="polite"` |
-| `Modal.tsx` | overlay/panel con `style` | `fixed inset-0 bg-slate-900/60` + panel `rounded-xl shadow-2xl`, `role="dialog"`, `aria-modal` |
-| `PeliculaRow.tsx` | género pintado con `style={{ color: ... }}` | badge `rounded-full` con `claseDeGenero()` |
-| `PeliculaTable.tsx` / `TablaGenerica.tsx` | `<table>` con borde | tarjeta `rounded-xl shadow-sm`, cabecera `bg-slate-50`, filas zebra, `scope="col"`, envoltorio `overflow-x-auto` |
-| `PeliculaForm.tsx` | `<label>` envolvente | `label htmlFor` + clase común `CAMPO`, grid `grid-cols-1 sm:grid-cols-2`, errores `role="alert"`, `noValidate` |
-| `PeliculaCard.tsx` | tarjeta inline (`CAJA` en columna) + rejilla grid en `App` | caja `rounded-lg border p-4 shadow-sm`, badge con `claseDeGenero()` + `self-start`, rejilla `grid gap-4 sm:grid-cols-2 lg:grid-cols-3` |
+| `colorGenero.ts` | Colores en hexadecimal asociados a cada género (`colorDeGenero()`) | Clases de badge con buen contraste asociadas a cada género (`claseDeGenero()`) |
+| `Boton.tsx` | Variantes y tamaños definidos con estilos inline (`style`) | Variantes y tamaños definidos con clases (`className`), transición de color, foco visible al navegar con teclado y spinner animado cuando está cargando |
+| `Spinner.tsx` | Texto “Cargando…” con `role="status"` | Spinner animado que avisa de forma accesible del estado de carga (`role="status"` + `aria-live="polite"`) polite indica respeto, no molestará al componente hasta que no acabe su función. |
+| `Modal.tsx` | Overlay y panel con estilos inline | Overlay oscuro fijo y panel redondeado con sombra; además se indica que es un diálogo accesible (`role="dialog"`, `aria-modal`) |
+| `PeliculaRow.tsx` | Género pintado con un color inline | Género pintado como badge redondeado usando la clase adecuada para cada género |
+| `PeliculaTable.tsx` / `TablaGenerica.tsx` | Tabla simple con borde negro | Tabla dentro de una tarjeta con sombra, cabecera gris oscura (`bg-slate-200`) bien diferenciada de las filas alternadas en azul claro, cabeceras accesibles (`scope="col"`) y scroll horizontal en pantallas estrechas (`overflow-x-auto`) |
+| `PeliculaForm.tsx` | Etiqueta envolviendo el campo (`<label>`) | Etiqueta ligada al campo (`htmlFor`), campos alineados en rejilla (1 columna en móvil, 2 en pantallas grandes), errores avisados de forma accesible (`role="alert"`) y validación del navegador desactivada (`noValidate`) para usar la propia del formulario |
+| `PeliculaCard.tsx` | Tarjeta con estilos inline y rejilla definida en la app principal | Tarjeta redondeada con borde y sombra, badge de género alineado arriba y rejilla de 1→2→3 columnas según el tamaño de pantalla (`sm:grid-cols-2 lg:grid-cols-3`) |
 
 **Paso 3 · Layout de la pantalla.** `App.tsx` pasa de `<main style={{ ... }}>` a una página con cabecera, contenedor centrado y secciones etiquetadas:
 
@@ -94,7 +110,14 @@ import "./index.css";
 </div>
 ```
 
-**Paso 4 · Accesibilidad y pautas de usabilidad.** Además de las clases, se añaden los atributos que aplican las pautas: `role="dialog"`/`aria-modal` en el Modal, `role="alert"` en los errores, `scope="col"` en las cabeceras de tabla, `aria-describedby` en la ayuda del formulario, `aria-hidden` en lo decorativo y foco visible con `focus-visible:outline-*`.
+**Paso 4 · Accesibilidad y pautas de usabilidad.** Además de las clases, se añaden atributos que ayudan a que la interfaz sea más usable y accesible:
+
+- `role="dialog"` y `aria-modal` en el Modal: indican a los lectores de pantalla que se ha abierto una ventana emergente.
+- `role="alert"` en los errores: avisa de forma inmediata al usuario de que ha ocurrido un error.
+- `scope="col"` en las cabeceras de tabla: ayuda a que los lectores de pantalla sepan a qué columna pertenece cada celda.
+- `aria-describedby` en la ayuda del formulario: asocia el texto de ayuda al campo correspondiente.
+- `aria-hidden` en lo decorativo: oculta elementos que no aportan información (iconos, adornos) a los lectores de pantalla.
+- Foco visible con `focus-visible:outline-*`: muestra un contorno claro cuando un elemento está seleccionado con el teclado.
 
 **Paso 5 · Ejecutar y verificar.** Dos terminales: `npm run api` (json-server en `http://localhost:3000/peliculas`) y `npm run dev` (Vite en `http://localhost:5176`); además `tsc --noEmit` sin errores.
 
@@ -142,11 +165,11 @@ function DashboardLayout() {
 export default DashboardLayout;
 ```
 
-> 📦 **En el proyecto:** [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) usa el mismo esquema: `<header>` con `border-b` + `max-w-5xl`, `<main>` con `flex flex-col gap-6` y secciones con `aria-label`/`aria-labelledby`.
-
 ## Responsive Design
 
 > 📦 **Este componente está en el repositorio:** `repos/04-react-avanzado/src/styles/Navbar.tsx`
+
+Importante señalar, el menú hamburguesa, solo aparecerá en móviles cuando pasa de lg a md o inferiores (por debajo de 768px). Podemos probarlo con F12 desde el visor de móviles de cualquier navegador.
 
 ```tsx
 import { useState } from 'react';
@@ -192,11 +215,10 @@ function ResponsiveNav() {
 export default ResponsiveNav;
 ```
 
-> 📦 **En el proyecto:** la barra de acciones de [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) usa `flex flex-wrap`, el formulario de [`PeliculaForm.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/PeliculaForm.tsx) pasa de 1 a 2 columnas con `sm:grid-cols-2`, y la tabla de [`PeliculaTable.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/PeliculaTable.tsx) se desplaza con `overflow-x-auto`.
 
 ## Animaciones y Transiciones
 
-> 📦 **Este componente (y el `Badge` que se usa debajo) está en el repositorio:** `repos/04-react-avanzado/src/styles/Animations.tsx`
+> 📦 **Este componente (y el `Badge` que se usa debajo) está en el repositorio:** `repos/04-react-avanzado/src/styles/Animations.tsx`. La animación `animate-bounce`o `animate-spin` vienen por defecto en Tailwind.
 
 ```tsx
 import { useState } from 'react';
@@ -245,8 +267,6 @@ function AnimacionesEjemplo() {
     );
 }
 ```
-
-> 📦 **En el proyecto:** [`Boton.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/Boton.tsx) usa `transition-colors` + `focus-visible:outline-*`; [`Spinner.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/Spinner.tsx) usa `animate-spin` con `role="status"`; las filas de [`PeliculaRow.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/components/PeliculaRow.tsx) tienen `hover:bg-blue-50/70 transition-colors`.
 
 ## Componentes con Estilos Condicionales
 
@@ -359,7 +379,7 @@ El fichero `usabilidad_nombrealumno.md` ha de tener obligatoriamente estas regla
 - Crear un repositorio en GIT y añadir al profesor como colaborador. Crear 2 carpetas: `Miniproyecto_CRUD` y `Miniproyecto_CRUD_Tailwind` y un fichero de texto sencillo con: DOMINIO, campos y tipos utilizados.
 - Habrá 2 entregas: A y B. 
 - A) Es **OBLIGATORIO ENSEÑAR, DEFENDER y ENTREGAR el miniproyecto personalizado de CRUD, funcionando y sin diseño**. Este proyecto irá a la carpeta `MiniProyecto_CRUD`.
-- Para esta práctica se evaluará el resultado, comprobando si se ha aplicado el patrón de diseño al dominio escogido por el alumno. 
+- Si no se entrega o la defensa resulta en **NO APTO** se irá a la recuperación. Si la defensa es **APTO** se podrá evaluar. Para esta práctica se evaluará el resultado, comprobando si se ha aplicado el patrón de diseño al dominio escogido por el alumno. 
 - Este repositorio se descargará de GIT el día de la entrega. Si no se ha compartido (vía colaboración) o no hay nada en dicha carpeta, como mucho se podrá obtener un APTO en la siguiente entrega. Se necesita comprobar la evolución y defensa del trabajo.
 - Se da una semana desde que se impartan estos apuntes
 - B) Una vez DEFENDIDA, se podrá entregar el miniproyecto con diseño más el fichero utilizado para ello: `usabilidad_nombrealumno.md`. Este proyecto irá a la carpeta `MiniProyecto_CRUD_Tailwind`. 
