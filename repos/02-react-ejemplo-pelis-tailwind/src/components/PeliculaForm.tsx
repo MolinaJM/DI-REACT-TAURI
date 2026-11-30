@@ -155,7 +155,7 @@ export function PeliculaForm({ inicial = {}, guardando = false, onGuardar, onCan
           </p>
         ) : (
           <p id="ayuda-puntuacion" className="text-xs text-slate-600">
-            De 0 a 10.
+            Tienes que meter un número de 0 a 10.
           </p>
         )}
       </div>

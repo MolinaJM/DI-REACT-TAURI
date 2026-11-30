@@ -4,33 +4,33 @@ Nos olvidamos momentáneamente de la funcionalidad y nos centramos en el **DISE�
 
 ***Históricamente Diseño = CSS** peeero: **CSS acarrea problemas**: Exige crear y aplicar nombres de clases, pseudoclases y demás, genera hojas de estilo enormes, no quita lo que no se use y además puede provocar conflictos entre reglas. **Tailwind** soluciona esto, optimizando al máximo la CSS, pero el *precio a pagar es un HTML lleno de clases*.
 
-Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Es una Framework CSS basado en **clase atómicas** (1 clase se encarga de  1 única cosa visual) con el que obtenemos layouts **responsive, animaciones y componentes estilizados**. Ej: clase atómica: pt-4 significa padding-top y el 4 es 1rem (16 píxeles).
+Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Es una Framework CSS basado en **clase atómicas** (1 clase se encarga de  1 única cosa visual) con el que obtenemos layouts **responsive, animaciones y componentes estilizados**. Ej: clase atómica: `pt-4` significa padding-top y el 4 es 1rem (16 píxeles). `bg-gray-50` es un gris claro de fondo (el valor 50 es el más bajo, el más alto es 950), sería similar a `background-color: #f9fafb` en css normal.
 
 En concreto, **Tailwind es mejor** porque:
 
-- **Ponemos el estilo directamente en la etiqueta**: En vez de crear otro archivo aparte e inventarnos nombres para cada caja o botón, vamos pegando piezas cortas de diseño (flex, p-4, text-blue-500) justo donde está el elemento. Así vemos de un vistazo qué pinta tiene.
+- **Ponemos el estilo directamente en la etiqueta**: En vez de crear otro archivo aparte e inventarnos nombres para cada caja o botón, vamos pegando piezas cortas de diseño (flex, p-4, text-blue-500) justo donde está el elemento. Es más rápido.
 
-- **Trabajamos más rápido y sin líos**: Ya trae medidas, espacios y colores pensados para encajar entre sí, son las clases ATÓMICAS, todo *SIN que unas reglas pisen a otras por accidente*.
+- **Trabajamos más rápido y sin líos**: Ya trae medidas, espacios y colores pensados para encajar entre sí, son las **clases ATÓMICAS**, todo *SIN que unas reglas pisen a otras por accidente* (como sí ocurre con CSS).
 
 - **Archivo final limpio y ligero**: Al preparar la web para publicarla, el motor JIT guarda *solo las piezas que de verdad usamos* (y no la CSS entera como pasaba antiguamente). Deja fuera lo que sobra, para que la página cargue más ligera.
 
-El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura y ventajas. No escribiremos nada a mano, usaremos herramientas automatizadas para el diseño. De todas formas, si alguien tiene curiosidad, se puede consultar la doc oficial desde: https://tailwindcss.com/ 
+El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura y ventajas. No escribiremos nada a mano, usaremos herramientas automatizadas para el diseño. De todas formas, si alguien tiene curiosidad, se puede consultar la doc oficial desde: https://tailwindcss.com/. Ej: https://tailwindcss.com/docs/colors
 
 En esta sesión usamos una versión estilizada de la AppCine del los [apuntes 16](apuntes/s06/16_React_Creacion_de_Componentes_Personalizados.md).** La app CRUD de `repos/02-react-ejemplo-pelis-componentes` se rehace con **Tailwind CSS** y las pautas de usabilidad en [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/).  
 
-Además, veremos parte de un repositorio perteneciente a sesiones posteriores  [`repos/04-react-avanzado`](../repos/04-react-avanzado/)). Es IMPORTANTE señalar que ese repositorio contiene conceptos que aún no se han visto, como `React Router`. Solo lo consultaremos para comprobar el uso de 4 componentes visuales: NavBar, DashBoard, Badges y Animaciones.
+Además, veremos parte de un repositorio perteneciente a sesiones posteriores  [`repos/04-react-avanzado`](../repos/04-react-avanzado/)). Es IMPORTANTE señalar que ese repositorio contiene conceptos que aún no se han visto, como `React Router`. Solo lo consultaremos para comprobar el uso de 4 componentes visuales: *NavBar, DashBoard, Badges y Animaciones*.
 
 No cambia la lógica (json-server + `fetch`): solo los estilos.
 
 | Qué cambia en S10 | Antes (S06 · `pelis-componentes`) | Ahora (S10 · `pelis-tailwind`) |
 |---|---|---|
 | **Estilos** | Estilos escritos directamente en cada componente (`style={{ ... }}`) | Clases Tailwind (`bg-*`, `text-*`, `rounded-*`…) |
-| **Layout** | Sin estructura de página: todo fluye de arriba a abajo | Cabecera de marca, secciones y ancho máximo (`max-w-5xl`) |
-| **Tabla** | Borde negro simple | Tarjeta con sombra, cabecera gris oscura (`bg-slate-200`) y filas alternadas en azul claro (*zebra*) |
+| **Layout** | Sin estructura de página: todo fluye de arriba a abajo | Cuerpo mejor estructurado y ancho máximo (`max-w-5xl`) |
+| **Tabla** | Borde negro simple | Tarjeta con sombra, cabecera gris oscura / pizarra (`bg-slate-200`) y filas alternadas en azul claro (*zebra*) |
 | **Género** | Color inline según el género | Badge con buen contraste y forma redondeada |
 | **Feedback** | Botón estático, sin estados visuales | Hover, transición de color, estado deshabilitado y `aria-busy` |
 | **Accesibilidad** | Solo `aria-label` en el modal, que por sí sola no hace nada salvo indicar "Abriendo modal" | `role="dialog"`(indicando que es ventana de diálogo), `scope="col"` (columna), `role="alert"` (mensaje de alerta) y foco visible al navegar con teclado |
-| **Responsive** | Se adapta un poco: los botones de fila "salen" a otra línea y las tarjetas se apilan solas, pero la tabla no tiene scroll y puede desbordarse en pantallas estrechas (móvil) | `flex-wrap` (contenedor flexible que hace saltar elementos a siguiente línea), `grid` 1→2→3 columnas con breakpoints (puntos de corte según ancho pantalla y a partir del cual hace saltar de un diseño a otro: 1 columna en pantallas estrechas (sm-móvil), 2 columnas en medianas (md-tablet) y 3 columnas en anchas (lg-escritorio)). Por último también usa tabla con scroll horizontal |
+| **Responsive** | Se adapta un poco: los botones de fila "salen" a otra línea y las tarjetas se apilan solas, pero la tabla no tiene scroll y puede desbordarse en pantallas estrechas (móvil) | `flex-wrap` en la BARRA DE ACCIONES (`App.tsx:163`), que hace saltar el buscador y los botones a otra línea cuando no hay espacio. EN CARDS tenemos `grid` 1→2→3 columnas con breakpoints (puntos de corte según ancho pantalla y a partir del cual hace saltar de un diseño a otro: 1 columna en pantallas estrechas (sm-móvil), 2 columnas en medianas (md-tablet) y 3 columnas en anchas (lg-escritorio)). Esto se puede ver en la línea 205 `App.tsx`: `<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">`. Por último también usa tabla con scroll horizontal.  |
 
 > 📌 **Etiquetas ARIA:** Las etiquetas ARIA (role, aria-label, aria-busy, etc.) son atributos del HTML que explican a los lectores de pantalla qué función o estado tiene un elemento de la interfaz. No cambian el aspecto visual, pero ayudan a que personas con discapacidad visual o que usan teclado entiendan qué ocurre en la página.
 
@@ -90,10 +90,10 @@ import "./index.css";
 | `Boton.tsx` | Variantes y tamaños definidos con estilos inline (`style`) | Variantes y tamaños definidos con clases (`className`), transición de color, foco visible al navegar con teclado y spinner animado cuando está cargando |
 | `Spinner.tsx` | Texto “Cargando…” con `role="status"` | Spinner animado que avisa de forma accesible del estado de carga (`role="status"` + `aria-live="polite"`) polite indica respeto, no molestará al componente hasta que no acabe su función. |
 | `Modal.tsx` | Overlay y panel con estilos inline | Overlay oscuro fijo y panel redondeado con sombra; además se indica que es un diálogo accesible (`role="dialog"`, `aria-modal`) |
-| `PeliculaRow.tsx` | Género pintado con un color inline | Género pintado como badge redondeado usando la clase adecuada para cada género |
+| `PeliculaRow.tsx` | Género pintado con un color inline | Género pintado como badge redondeado usando la clase adecuada para cada género. Linea 22 `PeliculaRow.tsx` |
 | `PeliculaTable.tsx` / `TablaGenerica.tsx` | Tabla simple con borde negro | Tabla dentro de una tarjeta con sombra, cabecera gris oscura (`bg-slate-200`) bien diferenciada de las filas alternadas en azul claro, cabeceras accesibles (`scope="col"`) y scroll horizontal en pantallas estrechas (`overflow-x-auto`) |
 | `PeliculaForm.tsx` | Etiqueta envolviendo el campo (`<label>`) | Etiqueta ligada al campo (`htmlFor`), campos alineados en rejilla (1 columna en móvil, 2 en pantallas grandes), errores avisados de forma accesible (`role="alert"`) y validación del navegador desactivada (`noValidate`) para usar la propia del formulario |
-| `PeliculaCard.tsx` | Tarjeta con estilos inline y rejilla definida en la app principal | Tarjeta redondeada con borde y sombra, badge de género alineado arriba y rejilla de 1→2→3 columnas según el tamaño de pantalla (`sm:grid-cols-2 lg:grid-cols-3`) |
+| `PeliculaCard.tsx` | Tarjeta con estilos inline y rejilla definida en la app principal | Tarjeta redondeada con borde y sombra, badge de género alineado arriba y rejilla de 1→2→3 columnas según el tamaño de pantalla (`sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3`) |
 
 **Paso 3 · Layout de la pantalla.** `App.tsx` pasa de `<main style={{ ... }}>` a una página con cabecera, contenedor centrado y secciones etiquetadas:
 
@@ -110,16 +110,18 @@ import "./index.css";
 </div>
 ```
 
+> 📌 En el código real, esa barra de acciones está en [`App.tsx:163`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx): `<section aria-label="Acciones" className="flex flex-wrap items-center gap-3">`.
+
 **Paso 4 · Accesibilidad y pautas de usabilidad.** Además de las clases, se añaden atributos que ayudan a que la interfaz sea más usable y accesible:
 
 - `role="dialog"` y `aria-modal` en el Modal: indican a los lectores de pantalla que se ha abierto una ventana emergente.
 - `role="alert"` en los errores: avisa de forma inmediata al usuario de que ha ocurrido un error.
 - `scope="col"` en las cabeceras de tabla: ayuda a que los lectores de pantalla sepan a qué columna pertenece cada celda.
-- `aria-describedby` en la ayuda del formulario: asocia el texto de ayuda al campo correspondiente.
+- `aria-describedby` en la ayuda del formulario: asocia el texto de ayuda al campo correspondiente. Líneas 149 y 157 de `PeliculaForm.tsx`
 - `aria-hidden` en lo decorativo: oculta elementos que no aportan información (iconos, adornos) a los lectores de pantalla.
 - Foco visible con `focus-visible:outline-*`: muestra un contorno claro cuando un elemento está seleccionado con el teclado.
 
-**Paso 5 · Ejecutar y verificar.** Dos terminales: `npm run api` (json-server en `http://localhost:3000/peliculas`) y `npm run dev` (Vite en `http://localhost:5176`); además `tsc --noEmit` sin errores.
+**Paso 5 · Ejecutar y verificar.** Dos terminales: `npx json-server peliculas.json` (json-server en `http://localhost:3000/peliculas`) y `npm run dev` (Vite en `http://localhost:5176`); además `tsc --noEmit` sin errores.
 
 ---
 
@@ -190,7 +192,7 @@ function ResponsiveNav() {
                         <a href="#" className="hover:text-blue-400 transition">Contacto</a>
                     </div>
 
-                    {/* Boton hamburguesa (movil) */}
+                    {/* Boton hamburguesa (movil). Oculto para md o superiores */}
                     <button className="md:hidden" onClick={() => setMenuAbierto(!menuAbierto)}>
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -218,7 +220,7 @@ export default ResponsiveNav;
 
 ## Animaciones y Transiciones
 
-> 📦 **Este componente (y el `Badge` que se usa debajo) está en el repositorio:** `repos/04-react-avanzado/src/styles/Animations.tsx`. La animación `animate-bounce`o `animate-spin` vienen por defecto en Tailwind.
+> 📦 **Este componente (y el `Badge` que se usa debajo) está en el repositorio:** `repos/04-react-avanzado/src/styles/Animations.tsx`. Las animaciones `animate-bounce`, `animate-spin` o `transition-opacity`  vienen por defecto en Tailwind.
 
 ```tsx
 import { useState } from 'react';
@@ -319,7 +321,7 @@ De hecho, podemos ver un ejemplo de pautas de diseño web/escritorio en los **ap
 
 Más adelante volveremos a estas pautas.
 
-> 📦 **En el proyecto:** [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) aplica las seis pautas: paleta consistente (slate/blue), jerarquía (título → secciones → tabla), feedback (hover, spinner, `role="alert"`), foco visible (`focus-visible:outline-*`), simplicidad (una acción primaria por zona) y responsive (`flex-wrap`, `grid`, `overflow-x-auto`).
+> 📦 **En el proyecto:** [`App.tsx`](../repos/02-react-ejemplo-pelis-tailwind/src/App.tsx) aplica las seis pautas: paleta consistente (slate/blue), jerarquía (título → secciones → tabla), feedback (hover, spinner, `role="alert"`), foco visible (`focus-visible:outline-*`), simplicidad (una acción primaria por zona) y responsive (`flex-wrap` en `App.tsx:163`, `grid` y `overflow-x-auto`).
 
 ---
 
