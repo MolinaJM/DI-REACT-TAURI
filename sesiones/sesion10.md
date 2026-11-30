@@ -1,8 +1,8 @@
 # Sesión 10: Usabilidad. Estilización Avanzada y Diseño de Interfaces con Tailwind CSS
 
+Nos olvidamos momentáneamente de la funcionalidad y nos centramos en el **DISEÑO**.
 
-
-Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Con esta tecnología obtenemos layouts **responsive, animaciones y componentes estilizados**.
+Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Es una tecnología tipo CSS con la que obtenemos layouts **responsive, animaciones y componentes estilizados**.
 
 El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura y ventajas. No escribiremos nada a mano,  usaremos herramientas automatizadas para el diseño. De todas formas se puede consultar la doc oficial desde: https://tailwindcss.com/ 
 
