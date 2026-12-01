@@ -118,6 +118,7 @@ A partir de los apuntes de las sesiones 5 y 6 (los apuntes donde se enseñaba el
 - Crear un **SPA con CRUD** con formulario (validación), listado, cards y buscador, similar a la vista en la última sesión.
 - Generar un **.json con datos de iniciales** para ser utilizado con json-server (la idea es que el backend de dicha API se pueda crear realmente con la asignatura de Acceso a Datos.)  
 - Generar el objeto de **gestión de API**: api.ts adaptado a realizar el CRUD con los datos del dominio escogido.
+- Añadir todos los conceptos posibles vistos en la teoría para que quede más completo: useMemo, localStorage, etc..
 - Este proyecto **NO HA DE TENER NADA DE DISEÑO: NI CSS BÁSICO NI TAILWIND!!**
 
 <a id="montar-la-api-local-con-fakeapi"></a>
