@@ -1,0 +1,6 @@
+[
+  { "id": "motor-v8-01", "nombre": "Motor V8 biturbo", "seccion": "Motor", "energia": 91, "estado": "NOMINAL", "prioritaria": false, "respaldoActivo": false },
+  { "id": "radio-02", "nombre": "Radio HF", "seccion": "Navegación", "energia": 47, "estado": "AVISO", "prioritaria": false, "respaldoActivo": false },
+  { "id": "suspension-03", "nombre": "Suspensión delantera", "seccion": "Chasis", "energia": 12, "estado": "CRITICO", "prioritaria": true, "respaldoActivo": false },
+  { "id": "gps-04", "nombre": "GPS de navegación", "seccion": "Navegación", "energia": 78, "estado": "NOMINAL", "prioritaria": false, "respaldoActivo": false }
+]
