@@ -6,7 +6,7 @@ gen/
 .DS_Store
 *.tsbuildinfo
 *.cmd
-#examen*
+examen*
 ejerciciosRT
 ejerciciosTS
 repos

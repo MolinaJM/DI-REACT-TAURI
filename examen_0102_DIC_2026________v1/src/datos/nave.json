@@ -1,6 +1,0 @@
-[
-  { "id": "motor-01", "nombre": "Motor de fusión", "seccion": "Motor", "energia": 84, "estado": "NOMINAL", "prioritaria": false, "respaldoActivo": false },
-  { "id": "aire-02", "nombre": "Recicladores de aire", "seccion": "Hábitat", "energia": 42, "estado": "AVISO", "prioritaria": false, "respaldoActivo": false },
-  { "id": "escudo-03", "nombre": "Blindaje del casco", "seccion": "Casco", "energia": 18, "estado": "CRITICO", "prioritaria": true, "respaldoActivo": false },
-  { "id": "gravedad-04", "nombre": "Generadores de gravedad", "seccion": "Hábitat", "energia": 65, "estado": "NOMINAL", "prioritaria": false, "respaldoActivo": false }
-]
