@@ -1,0 +1,118 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 1rem;
+  color: #1a202c;
+}
+
+.consola-rocinante {
+  max-width: 48rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titulo-principal {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.selector-estado {
+  padding: 0.25rem 0.5rem;
+}
+
+.resumen-secciones {
+  border: 1px dashed #94a3b8;
+  padding: 0.5rem 0.75rem;
+}
+
+.tarjeta-sistema {
+  border: 1px solid #94a3b8;
+  padding: 0.5rem 0.75rem;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+}
+
+.tarjeta-dato {
+  margin: 0.25rem 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.25rem;
+  background: #e2e8f0;
+  margin-right: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.badge-nominal {
+  background: #9ae6b4;
+}
+
+.badge-aviso {
+  background: #f6e05e;
+}
+
+.badge-critico {
+  background: #fc8181;
+}
+
+.boton-generico {
+  padding: 0.25rem 0.6rem;
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  cursor: pointer;
+}
+
+.central-mando,
+.panel-ruta {
+  border: 1px solid #94a3b8;
+  padding: 0.5rem 0.75rem;
+}
+
+.titulo-seccion {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+}
+
+.mando-dato,
+.panel-dato {
+  margin: 0.25rem 0;
+}
+
+.lista-alertas {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+.lista-alertas-item {
+  color: #b91c1c;
+}
+
+.panel-paradas {
+  margin-top: 0.5rem;
+}
+
+.parada-boton {
+  padding: 0.25rem 0.6rem;
+  margin: 0 0.25rem 0.25rem 0;
+  cursor: pointer;
+}
+
+.lista-resumen {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.lista-resumen-item {
+  margin: 0.15rem 0;
+}
