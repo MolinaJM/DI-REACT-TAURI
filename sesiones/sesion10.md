@@ -35,7 +35,7 @@ No cambia la lógica (json-server + `fetch`): solo los estilos.
 | **Género** | Color inline según el género | Badge con buen contraste y forma redondeada |
 | **Feedback** | Botón estático, sin estados visuales | Hover, transición de color, estado deshabilitado y `aria-busy` |
 | **Accesibilidad** | Solo `aria-label` en el modal, que por sí sola no hace nada salvo indicar "Abriendo modal" | `role="dialog"`(indicando que es ventana de diálogo), `scope="col"` (columna), `role="alert"` (mensaje de alerta) y foco visible al navegar con teclado |
-| **Responsive** | Se adapta un poco: los botones de fila "salen" a otra línea y las tarjetas se apilan solas, pero la tabla no tiene scroll y puede desbordarse en pantallas estrechas (móvil) | `flex-wrap` en la BARRA DE ACCIONES (`App.tsx:163`), que hace saltar el buscador y los botones a otra línea cuando no hay espacio. EN CARDS tenemos `grid` 1→2→3 columnas con breakpoints (puntos de corte según ancho pantalla y a partir del cual hace saltar de un diseño a otro: 1 columna en pantallas estrechas (sm-móvil), 2 columnas en medianas (md-tablet) y 3 columnas en anchas (lg-escritorio)). Esto se puede ver en la línea 205 `App.tsx`: `<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">`. Por último también usa tabla con scroll horizontal.  |
+| **Responsive** | Se adapta un poco: los botones de fila "salen" a otra línea y las tarjetas se apilan solas, pero la tabla no tiene scroll y puede desbordarse en pantallas estrechas (móvil) | `flex-wrap` en la BARRA DE ACCIONES (`App.tsx:163`), que hace saltar el buscador y los botones a otra línea cuando no hay espacio. EN CARDS tenemos `grid` 1→2→3 columnas con breakpoints (puntos de corte según ancho pantalla y a partir del cual hace saltar de un diseño a otro: 1 columna en pantallas estrechas (sm-móvil), 2 columnas en medianas (md-tablet) y 3 columnas en anchas (lg-escritorio)). Esto se puede ver en la línea 205 `App.tsx`: `<div className="grid gap-4 sm:grid-cols-1  md:grid-cols-2 lg:grid-cols-3">`. `sm:grid-cols-1` no habría que ponerlo porque por descarte ya la cogería. Por último también usa tabla con scroll horizontal.  |
 
 > 📌 **Etiquetas ARIA:** Las etiquetas ARIA (role, aria-label, aria-busy, etc.) son atributos del HTML que explican a los lectores de pantalla qué función o estado tiene un elemento de la interfaz. No cambian el aspecto visual, pero ayudan a que personas con discapacidad visual o que usan teclado entiendan qué ocurre en la página.
 
@@ -354,7 +354,7 @@ Alternativa: `npm install -g @opencode/cli`.
 
 | Comando | Descripción |
 |---|---|
-| `opencode` | Arranca el agente en la carpeta del proyecto. |
+| `opencode` | Arranca el agente en la carpeta del proyecto. Si se llama desde fuera con `continue` seguirá con la sesión anterior|
 | `TAB` | Alterna entre el modo **Plan** (propone cambios, no escribe) y el modo **Build** (aplica los cambios al código). |
 | `/init` | Genera el fichero `AGENTS.md` con las instrucciones y el contexto del proyecto (estructura, convenciones, reglas). |
 | `/models` | Lista los modelos disponibles y permite cambiar entre ellos. |
