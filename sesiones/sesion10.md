@@ -375,8 +375,8 @@ Práctica guiada de diseño ágil apoyada en el agente de programación:
 El fichero `usabilidad_nombrealumno.md` ha de tener obligatoriamente estas reglas:
 
 ```md
-- Aplica etiquetas de diseño al proyecto de esta carpeta mediante la última versión de TailWindCSS.
-- Aplica las siguientes reglas de usabilidad y pautas de diseño:
+- Aplica etiquetas de diseño al proyecto de esta carpeta mediante la última versión de TailWindCSS.  
+Aplica las siguientes reglas de usabilidad y pautas de diseño:
 - regla1
 - regla2
 ...
