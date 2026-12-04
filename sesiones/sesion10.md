@@ -4,15 +4,20 @@ Nos olvidamos momentáneamente de la funcionalidad y nos centramos en el **DISE�
 
 ***Históricamente Diseño = CSS** peeero: **CSS acarrea problemas**: Exige crear y aplicar nombres de clases, pseudoclases y demás, genera hojas de estilo enormes, no quita lo que no se use y además puede provocar conflictos entre reglas. **Tailwind** soluciona esto, optimizando al máximo la CSS, pero el *precio a pagar es un HTML lleno de clases*.
 
-Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Es una Framework CSS basado en **clase atómicas** (1 clase se encarga de  1 única cosa visual) con el que obtenemos layouts **responsive, animaciones y componentes estilizados**. Ej: clase atómica: `pt-4` significa padding-top y el 4 es 1rem (16 píxeles). `bg-gray-50` es un gris claro de fondo (el valor 50 es el más bajo, el más alto es 950), sería similar a `background-color: #f9fafb` en css normal.
+Vamos a darle un repaso rápido a los funcamentos de **Tailwind CSS** con el objetivo de entender de forma general su estructura. Es una Framework CSS basado en **clase atómicas/utilitarias** (1 clase se encarga de  1 única cosa visual) con el que obtenemos layouts **responsive, animaciones y componentes estilizados**. Ej: clase atómica: `pt-4` significa padding-top y el 4 es 1rem (16 píxeles). `bg-gray-50` es un gris claro de fondo (el valor 50 es el más bajo, el más alto es 950), sería similar a `background-color: #f9fafb` en css normal.
 
-En concreto, **Tailwind es mejor** porque:
+En concreto, **Las 3 VENTAJAS de Tailwind** son:
 
-- **Ponemos el estilo directamente en la etiqueta**: En vez de crear otro archivo aparte e inventarnos nombres para cada caja o botón, vamos pegando piezas cortas de diseño (flex, p-4, text-blue-500) justo donde está el elemento. Es más rápido.
+- **Vemos resultado MÁS RÁPIDO porque ponemos el estilo directamente en la etiqueta**: En vez de crear otro/s archivo/s aparte e inventarnos nombres para cada caja o botón, vamos pegando piezas cortas de diseño (flex, p-4, text-blue-500) justo donde está el elemento.  
 
-- **Trabajamos más rápido y sin líos**: Ya trae medidas, espacios y colores pensados para encajar entre sí, son las **clases ATÓMICAS**, todo *SIN que unas reglas pisen a otras por accidente* (como sí ocurre con CSS).
+- **COHERENCIA VISUAL**: Al traer medidas, espacios y colores pensados para encajar entre sí ( **clases ATÓMICAS**), si se siguen las mismas reglas para una APP todo será más homogéneo y además *SIN que unas reglas pisen a otras por accidente* (como sí ocurre con CSS).
 
-- **Archivo final limpio y ligero**: Al preparar la web para publicarla, el motor JIT guarda *solo las piezas que de verdad usamos* (y no la CSS entera como pasaba antiguamente). Deja fuera lo que sobra, para que la página cargue más ligera.
+- **SOLO SE USA LO QUE SE APLICA: Archivo final limpio y ligero**: Al preparar la web para publicarla, el motor JIT guarda *solo las piezas que de verdad usamos* (y no la CSS entera como pasaba antiguamente). Deja fuera lo que sobra, para que la página cargue más ligera.
+
+Como **INCONVENIENTES**:
+-   Emborrona y pobla más el código
+- Exige aprender la nomenclatura de las etiquetas (esta desventaja no la vamos a sufrir 😄 )
+- --
 
 El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura y ventajas. No escribiremos nada a mano, usaremos herramientas automatizadas para el diseño. De todas formas, si alguien tiene curiosidad, se puede consultar la doc oficial desde: https://tailwindcss.com/. Ej: https://tailwindcss.com/docs/colors
 
@@ -171,7 +176,7 @@ export default DashboardLayout;
 
 > 📦 **Este componente está en el repositorio:** `repos/04-react-avanzado/src/styles/Navbar.tsx`
 
-Importante señalar, el menú hamburguesa, solo aparecerá en móviles cuando pasa de lg a md o inferiores (por debajo de 768px). Podemos probarlo con F12 desde el visor de móviles de cualquier navegador.
+Importante señalar, el menú hamburguesa, solo aparecerá en móviles cuando pasa de lg a md o inferiores (por debajo de 768px). Podemos probarlo con F12 desde el visor de móviles de cualquier navegador. Además, la barra se distribuye de forma flexible, centrando los elementos y justificándolos según ancho disponible (h16*0,25rem fija una altura de 4rem):`flex items-center justify-between h-16`
 
 ```tsx
 import { useState } from 'react';
@@ -377,6 +382,10 @@ El fichero `usabilidad_nombrealumno.md` ha de tener obligatoriamente estas regla
 ...
 - reglan
 ```
+**CÓMO DEFINIR REGLAS**:
+- Los agentes no funcionan bien con prohibiciones, en su lugar da alternativas (intenta no pensar en *elefantes rosas volando*). Está mal si decimos *Prohibido hacer esto*, en su lugar hay que poner: *Rechaza esto, en su lugar Permite esto otro* 
+- Hacemos una prueba con el proyecto de componentes y 3 reglas.
+
 **EVALUACIÓN**: 
 - Crear un repositorio en GIT y añadir al profesor como colaborador. Crear 2 carpetas: `Miniproyecto_CRUD` y `Miniproyecto_CRUD_Tailwind` y un fichero de texto sencillo con: DOMINIO, campos y tipos utilizados.
 - Habrá 2 entregas: A y B. 
