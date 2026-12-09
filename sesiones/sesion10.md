@@ -23,6 +23,8 @@ El **Objetivo NO** es estudiar las etiquetas, simplemente conocer su estructura 
 
 En esta sesión usamos una versión estilizada de la AppCine del los [apuntes 16](apuntes/s06/16_React_Creacion_de_Componentes_Personalizados.md).** La app CRUD de `repos/02-react-ejemplo-pelis-componentes` se rehace con **Tailwind CSS** y las pautas de usabilidad en [`repos/02-react-ejemplo-pelis-tailwind`](../repos/02-react-ejemplo-pelis-tailwind/).  
 
+> 📦 **Base AppCineV2:** la app concreta de s07→s11 es `AppCineV2`. Aquí (s10) ya trae **Tailwind v4** (`@tailwindcss/vite`, `@import "tailwindcss"`, `styles/global.css`, sin `tailwind.config`/`postcss`), `Record<Variante,string>`, componentes `Boton`/`Spinner`/`Modal`/`TablaGenerica`/`PeliculaCard`, layout `pages/Layout.tsx`, paleta propia (`bg-*`/`text-*`/`rounded-*`, `border-line`, `text-ink-soft`, `accent`…), responsive (`sm:`/`md:`/`lg:`, `flex-wrap`, `grid`, `overflow-x-auto`). **Sobre Tauri** (s08): añadir `@tailwindcss/vite` no cambia `src-tauri`; `frontendDist` `../dist`, `devUrl` `:1420`. Verificar `tsc --noEmit` + `vite build`. (Sesión sobre diseño; en AppCineV2 el hilo s07→s11 sigue.)
+
 Además, veremos parte de un repositorio perteneciente a sesiones posteriores  [`repos/04-react-avanzado`](../repos/04-react-avanzado/)). Es IMPORTANTE señalar que ese repositorio contiene conceptos que aún no se han visto, como `React Router`. Solo lo consultaremos para comprobar el uso de 4 componentes visuales: *NavBar, DashBoard, Badges y Animaciones*.
 
 No cambia la lógica (json-server + `fetch`): solo los estilos.

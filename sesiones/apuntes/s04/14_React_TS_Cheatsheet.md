@@ -4,6 +4,19 @@
 
 ---
 
+## Ciclo de Vida de un Componente
+
+```mermaid
+flowchart TD
+    Inicializacion["Inicialización de los useState"] --> Cuerpo["Cuerpo"]
+    Cuerpo --> Hooks["useEffect / useMemo<br/>useXXXX(() => {}, [dep1,dep2,...]);"]
+    Hooks --> ReturnTSX["return TSX"]
+```
+
+Un componente se renderiza la primera vez que aparece, seteando los datos según sus valores de inicialización (si es que los tiene). Luego ejecuta variables de cuerpo y guarda funciones, después ejecuta los hooks effect y Memo (según dependencias: `[]` una única vez, `[variable, ....]` según los cambios sobre dichas variables). Por último, deduelve el TSX.
+
+---
+
 ## 1. Componentes y props
 
 - Las props son los parámetros de **entrada** que un padre le pasa a un hijo (**de solo lectura**).
