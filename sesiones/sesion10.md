@@ -397,6 +397,6 @@ Aplica las siguientes reglas de usabilidad y pautas de diseño:
 - Se da una semana desde que se impartan estos apuntes
 - B) Una vez DEFENDIDA, se podrá entregar el miniproyecto con diseño más el fichero utilizado para ello: `usabilidad_nombrealumno.md`. Este proyecto irá a la carpeta `MiniProyecto_CRUD_Tailwind`. 
 - La parte B de la práctica no consiste en evaluar el resultado, sino *la forma de pedir que se haga*. Un fichero prácticamente vacío de reglas, sin ninguna indicación, con el texto "Haz el diseño" (o similares), implicará la obtención de un  NO APTO en esta práctica, no superando el RA asociado a este tema.
-- Añadir automatización para que cargue VITE+JSON-SERVER ([Vite+JSON-SERVER](/apuntes/s10/Instrucciones_Automatizaci%C3%B3n_VITE%2BJSONSERVER.md) )
+- Añadir automatización para que cargue VITE+JSON-SERVER ([Vite+JSON-SERVER](./apuntes/s10/Instrucciones_Automatización_VITE+JSONSERVER.md) )
 
 [Índice](../README.md#5-distribución-temporal-y-contenidos-s00s13) [S0](sesion00.md) [S1](sesion01.md) [S2](sesion02.md) [S3](sesion03.md) [S4](sesion04.md) [S5](sesion05.md) [S6](sesion06.md) [S7](sesion07.md) [S8](sesion08.md) [S9](sesion09.md) [S10](sesion10.md) [S11](sesion11.md) [S12](sesion12.md) [S13](sesion13.md)
