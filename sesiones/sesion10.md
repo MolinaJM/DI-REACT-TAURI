@@ -389,7 +389,7 @@ Aplica las siguientes reglas de usabilidad y pautas de diseño:
 - Hacemos una prueba con el proyecto de componentes y 3 reglas.
 
 **EVALUACIÓN**: 
-- Crear un repositorio en GIT y añadir al profesor como colaborador. Crear 2 carpetas: `Miniproyecto_CRUD` y `Miniproyecto_CRUD_Tailwind` y un fichero de texto sencillo con: DOMINIO, campos y tipos utilizados.
+- Crear un repositorio privado en GIT y añadir al profesor como colaborador (o directamente hacerlo público). Crear 2 carpetas: `Miniproyecto_CRUD` y `Miniproyecto_CRUD_Tailwind` y un fichero de texto sencillo con: DOMINIO, campos y tipos utilizados.
 - Habrá 2 entregas: A y B. 
 - A) Es **OBLIGATORIO ENSEÑAR, DEFENDER y ENTREGAR el miniproyecto personalizado de CRUD, funcionando y sin diseño**. Este proyecto irá a la carpeta `MiniProyecto_CRUD`.
 - Si no se entrega o la defensa resulta en **NO APTO** se irá a la recuperación. Si la defensa es **APTO** se podrá evaluar. Para esta práctica se evaluará el resultado, comprobando si se ha aplicado el patrón de diseño al dominio escogido por el alumno. 
