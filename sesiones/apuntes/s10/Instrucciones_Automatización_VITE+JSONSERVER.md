@@ -112,7 +112,7 @@ console.log(`Usando: datos/${archivos[0]}`);
 
 concurrently([
   { name: "vite", command: "vite", prefixColor: "cyan" },
-  { name: "api", command: `json-server --watch "${jsonFile}" --port 3001`, prefixColor: "green" }
+  { name: "api", command: `json-server --watch "${jsonFile}" --port 3000`, prefixColor: "green" }
 ]);
 ```
 
@@ -135,7 +135,7 @@ npm run dev
 Verás que arrancan dos procesos a la vez:
 
 - **vite** → frontend en `http://localhost:5173` (o el puerto que muestre)  
-- **api** → json-server con tus datos en `http://localhost:3001` (o el puerto que muestre)  
+- **api** → json-server con tus datos en `http://localhost:3000` (o el puerto que muestre)  
 
 ---
 
