@@ -6,6 +6,21 @@ Node.js, NPM, Vite, React, Tailwind CSS, Rust y Tauri
 
 ---
 
+## Índice de la sesión
+
+- [Tauri vs Electron: ¿Por qué Tauri?](#tauri-vs-electron-por-que-tauri) — comparativa de ambos frameworks y ventajas de Tauri.
+- [Ejemplo de miniaplicación](#ejemplo-de-miniaplicacion) — arquitectura de escritorio (Tauri) y web (Spring Boot + MySQL).
+- [Mapa de Relaciones del Ecosistema](#mapa-de-relaciones-del-ecosistema) — diagrama de cómo se relacionan las herramientas.
+- [Node.js: Entorno de Ejecución](#nodejs-entorno-de-ejecucion) — motor V8 y ejecución fuera del navegador.
+- [NPM y Gestión de Paquetes](#npm-y-gestion-de-paquetes) — instalación de librerías y herramientas.
+- [Vite: Empaquetador Moderno](#vite-empaquetador-moderno) — compilación y servidor en caliente.
+- [React: Librería de Interfaces](#react-libreria-de-interfaces) — componentes, JSX y modelo declarativo.
+- [Tailwind CSS: Framework Utilitario](#tailwind-css-framework-utilitario) — clases utilitarias y configuración.
+- [Rust: Lenguaje de Sistema](#rust-lenguaje-de-sistema) — instalación, verificación y ejemplo hola mundo.
+- [Tauri: El Puente](#tauri-el-puente) — estructura, comandos principales y ejemplo personalizado.
+
+---
+
 ## Tauri vs Electron: ¿Por qué Tauri?
 
 ### ¿Qué es Tauri?
@@ -90,7 +105,7 @@ flowchart LR
 
 ---
 
-### 2) Arquitectura web (Spring Boot + MySQL en Docker)
+### 2) Arquitectura web (Spring Boot + MySQL en Docker) - AppCineInic
 
 A continuación se muestra una miniaplicación de ejemplo que sigue esta arquitectura:> **Arquitectura:** Backend (SpringBoot + MySQL en Docker) → API REST → Frontend (React + Vite) → Empaquetado como app de escritorio (Tauri). La misma base de código sirve para la versión web y la versión de escritorio.
 

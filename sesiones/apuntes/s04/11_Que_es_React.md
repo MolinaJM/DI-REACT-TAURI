@@ -517,6 +517,8 @@ function Titulo() {
 
 Cuando dos componentes **hermanos** necesitan compartir información, lo normal es **subir el estado al padre común** (*lifting state up*) y pasar datos/callbacks por props. 
 
+A este problema de pasar props por muchos niveles intermedios que no los necesitan se le llama **prop-drilling** (o *prop drilling*). Es un antipatrón: los componentes intermedios reciben props que solo reenvían al siguiente nivel, sin usarlos directamente.
+
 Sin embargo, si el árbol fuera muy profundo o con muchas ramificaciones, pasar props por muchos niveles se vuelve incómodo. Ahí aparece **`createContext` + `useContext`**: se crea un **contexto** en un ancestro común, se provee con `<Contexto.Provider value={...}>` y cualquier componente descendiente (hijo, nieto, incluso **hermano** accediendo desde el mismo proveedor) puede leerlo con `useContext(Contexto)` **sin pasar props por cada nivel**.
 
 > [!NOTE]

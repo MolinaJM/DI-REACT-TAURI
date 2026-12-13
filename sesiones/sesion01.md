@@ -6,6 +6,17 @@ Node.js, NPM, Vite, React, Tailwind CSS, Rust y Tauri
 
 ---
 
+## Índice de la sesión
+
+- [1. Instalación del Entorno en Windows](#1-instalacion-del-entorno-en-windows) — C++ Build Tools, Rustup, Node.js y proyecto de prueba.
+- [2. Instalación del Entorno en Linux (Ubuntu / Debian)](#2-instalacion-del-entorno-en-linux-ubuntu-debian) — dependencias, Rustup, Node.js y WSLg.
+- [3. Instalación del Entorno en macOS](#3-instalacion-del-entorno-en-macos) — Xcode CLI, Rustup y Node.js.
+- [4. Otras Distribuciones Linux](#4-otras-distribuciones-linux) — Fedora y Arch Linux.
+- [5. Desinstalación Completa del Entorno](#5-desinstalacion-completa-del-entorno) — limpieza de proyecto, Rust, Node.js y dependencias del sistema.
+- [Anexo: Terminología de comandos](#anexo-terminologia-de-comandos) — glosario de comandos usados.
+
+---
+
 ## 1. Instalación del Entorno en Windows
 
 Antes de empezar, es necesario instalar las herramientas base en **orden exacto**. Cada paso depende del anterior.

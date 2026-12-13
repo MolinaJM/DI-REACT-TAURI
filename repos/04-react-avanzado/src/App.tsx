@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Link, Outlet } from 'react-router-dom';
 import { AuthProvider } from './context/AuthProvider';
 import { useCarritoStore } from './store/carritoStore';
-import GestionUsuarios from './api/crud';
 import DashboardLayout from './styles/Dashboard';
 import ResponsiveNav from './styles/Navbar';
 import { AnimacionesEjemplo, Badge } from './styles/Animations';
@@ -60,17 +59,6 @@ function CarritoPage() {
     );
 }
 
-function CrudPage() {
-    return (
-        <div>
-            <GestionUsuarios />
-            <p className="text-xs text-gray-500 mt-4 text-center">
-                Requiere los comandos Tauri usuarios_listar/crear/actualizar/borrar definidos en el backend Rust (o un mock de invoke).
-            </p>
-        </div>
-    );
-}
-
 function DashboardPage() {
     return <DashboardLayout />;
 }
@@ -98,7 +86,6 @@ function Layout() {
             <nav className="bg-gray-800 text-white p-4 flex flex-wrap gap-4">
                 <Link to="/" className="hover:text-blue-300">Inicio</Link>
                 <Link to="/carrito" className="hover:text-blue-300">S07 · Carrito</Link>
-                <Link to="/crud" className="hover:text-blue-300">S09 · CRUD</Link>
                 <Link to="/dashboard" className="hover:text-blue-300">S10 · Dashboard</Link>
                 <Link to="/estilos" className="hover:text-blue-300">S10 · Estilos</Link>
                 <Link to="/pdf" className="hover:text-blue-300">S11 · PDF</Link>
@@ -115,7 +102,7 @@ function Inicio() {
         <div className="text-center py-16">
             <h1 className="text-3xl font-bold mb-4">React Avanzado - S07 a S11</h1>
             <p className="text-gray-600">
-                Estado global (Zustand), API tipada y CRUD, Tailwind CSS y generación de informes PDF.
+                Estado global (Zustand), Tailwind CSS y generación de informes PDF.
             </p>
         </div>
     );
@@ -133,7 +120,6 @@ export default function App() {
                     <Route path="/" element={<Layout />}>
                         <Route index element={<Inicio />} />
                         <Route path="carrito" element={<CarritoPage />} />
-                        <Route path="crud" element={<CrudPage />} />
                         <Route path="dashboard" element={<DashboardPage />} />
                         <Route path="estilos" element={<NavbarPage />} />
                         <Route path="pdf" element={

@@ -92,9 +92,9 @@ flowchart TD
     TS["✅ S02–S03 · Aprender TypeScript<br/>(tipos · generics · uniones · módulos · async)"]
     REACT["⚛️ S04–S05 · Componentes React<br/>(FC · props · estado · formularios)"]
     CUSTOM["🧩 S06 · Componentes personalizados<br/>(Botones · Modales · Tabla genérica · etc)"]
-    TAURI["🪟 S08 · App de escritorio Tauri<br/>(IPC React ↔ Rust · sistema de archivos)"]
+    TAURI["🪟 S08 · Tauri como app de escritorio<br/>(ventanas · ciclo de vida · capabilities · ficheros · eventos)"]
     GLOBAL["🗃️ S07 · Estado global y enrutado<br/>(Context · Zustand · React Router)"]
-    CRUD["🗄️ S09 · Datos con CRUD via invoke<br/>(comandos Rust · validación tipada)"]
+    NATIVO["🖥️ S09 · Tauri en el SO<br/>(ficheros nativos · notificaciones · CORS · periféricos)"]
     STYLE["🎨 S10 · Estilización avanzada<br/>(Tailwind · responsive)"]
     PDF["📄 S11 · Informes PDF<br/>(@react-pdf — beben de los datos)"]
     TEST["🧪 S12 · Pruebas<br/>(Vitest · Testing Library · Playwright)"]
@@ -107,8 +107,8 @@ flowchart TD
     CUSTOM --> GLOBAL
     STYLE --> GLOBAL
     GLOBAL --> TAURI
-    TAURI --> CRUD
-    CRUD --> PDF
+    TAURI --> NATIVO
+    NATIVO --> PDF
     STYLE --> PDF
     PDF --> TEST
     TEST --> DIST
@@ -156,9 +156,9 @@ Cada sesión empleará aproximadamente **3 horas** de clase, dedicando el resto 
 
 | # | RA | Sesion | Titulo | Contenido |
 |---|----|--------|--------|-----------|
-| 7 | RA1 | [S07](sesiones/sesion07.md) | Persistencia de Estado Global y Enrutado | Context API, Zustand, persist, React Router v7 |
-| 8 | RA1 | [S08](sesiones/sesion08.md) | El Puente de Comunicación (Tauri IPC) y Sistema de Archivos | Comandos Rust, invoke(), std::fs, CRUD con invoke |
-| 9 | RA1 | [S09](sesiones/sesion09.md) | Formulario CRUD con invoke (Tauri) | ApiService generica sobre invoke, comandos listar/crear/actualizar/borrar, validacion tipada |
+| 7 | RA1 | [S07](sesiones/sesion07.md) | Estado Global (Context · Zustand) y Enrutado | Context API, Zustand, persist, React Router v7 |
+| 8 | RA1 | [S08](sesiones/sesion08.md) | Tauri como app de escritorio | Ventanas y ciclo de vida, capabilities v2, ficheros nativos (dialog/std::fs/base64), eventos IPC, empaquetado local |
+| 9 | RA1 | [S09](sesiones/sesion09.md) | Tauri en el SO: lo que la web no permite | Ficheros reales, CORS evitado con proxy Rust, ventanas, notificaciones/opener; ampliaciones (SQLite offline, keyring, atajos, procesos, periféricos) |
 | 10 | RA4 | 🤖 [S10](sesiones/sesion10.md) | Usabilidad. Estilización Avanzada y Diseño de Interfaces con Tailwind CSS | Responsive, grid, hamburger menu, animaciones |
 | 11 | RA5 | 🤖 [S11](sesiones/sesion11.md) | Creación de Informes en PDF con React | @react-pdf/renderer, Document/Page/Text, PDFViewer |
 | 12 | RA6 y RA8 | 🤖 [S12](sesiones/sesion12.md) | Prueba automatizada | Vitest, Testing Library, Playwright E2E, ejercicios TS |
