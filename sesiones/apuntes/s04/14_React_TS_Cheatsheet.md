@@ -7,13 +7,27 @@
 ## Ciclo de Vida de un Componente
 
 ```mermaid
-flowchart TD
-    Inicializacion["Inicialización de los useState"] --> Cuerpo["Cuerpo"]
-    Cuerpo --> Hooks["useEffect / useMemo<br/>useXXXX(() => {}, [dep1,dep2,...]);"]
-    Hooks --> ReturnTSX["return TSX"]
+flowchart LR
+    subgraph RENDER ["1. Fase de Render"]
+        direction TB
+        Estado["useState<br/>(inicializa en 1.er render;<br/>luego estado actual)"] --> Cuerpo["Cuerpo del componente<br/>&amp; variables derivadas"]
+        Cuerpo --> Memo["useMemo(() =&gt; valor, [deps])<br/>(recalcula si cambian deps)"]
+        Memo --> ReturnTSX["return TSX"]
+    end
+
+    subgraph COMMIT_EFECTOS ["2. Commit y Efectos"]
+        direction TB
+        DOM["React actualiza el DOM<br/>y el navegador pinta"] --> Effect["useEffect(() =&gt; { ...; return cleanup }, [deps])<br/>(tras pintar si cambian deps)"]
+        Effect -. "al cambiar deps o desmontar" .-> Cleanup["Cleanup del efecto"]
+    end
+
+    ReturnTSX --> DOM
+    Trigger["Evento / estado / props"] -. "nuevo render" .-> Estado
 ```
 
-Un componente se renderiza la primera vez que aparece, seteando los datos según sus valores de inicialización (si es que los tiene). Luego ejecuta variables de cuerpo y guarda funciones, después ejecuta los hooks effect y Memo (según dependencias: `[]` una única vez, `[variable, ....]` según los cambios sobre dichas variables). Por último, deduelve el TSX.
+> Un componente se **renderiza la PRIMERA VEZ que aparece**, estableciendo su estado según los valores de inicialización (si los tiene). Durante el renderizado ejecuta el cuerpo del componente (variables derivadas y funciones locales o memorizadas con useCallback). Y además, en ese mismo render, **evalúa useMemo** (recalculando si cambian sus dependencias), devolviendo finalmente el TSX. 
+
+> Una vez actualizado el DOM y pintado en pantalla, se ejecutan los useEffect y sus limpiezas según sus dependencias: con [] al montar (y su limpieza al desmontar), con [variable, ...] cuando cambian esas dependencias, o en cada render si no se pasa array.
 
 ---
 
