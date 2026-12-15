@@ -23,8 +23,8 @@ ejerciciosTS
 # ejerciciosTS/*: las soluciones se revelan carpeta a carpeta (sección inferior)
 #/ejerciciosTS/*
 #/ejerciciosRT/*
-!/ejerciciosTS/_bancop
-!/ejerciciosRT/_bancop
+#!/ejerciciosTS/_bancop
+#!/ejerciciosRT/_bancop
 
 # ===========================================================================
 #  >>> SESIÓN 00 <<  
