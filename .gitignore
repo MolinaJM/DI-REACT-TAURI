@@ -6,11 +6,12 @@ gen/
 .DS_Store
 *.tsbuildinfo
 *.cmd
-examen*
 ejercicios*
 repos*
 
-!examen_1517_DIC_2026_______v1
+examen/examen_0102_DIC_2026________v1
+examen/examen_0304_NOV_2026_______v1
+!examen/examen_1517_DIC_2026_______v1
 
 
 # ===========================================================================
