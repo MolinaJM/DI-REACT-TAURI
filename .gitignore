@@ -21,8 +21,8 @@ ejerciciosTS
 /sesiones/sesion*.md
 /sesiones/apuntes/s[0-9][0-9]/
 # ejerciciosTS/*: las soluciones se revelan carpeta a carpeta (sección inferior)
-/ejerciciosTS/*
-/ejerciciosRT/*
+#/ejerciciosTS/*
+#/ejerciciosRT/*
 !/ejerciciosTS/_bancop
 !/ejerciciosRT/_bancop
 
