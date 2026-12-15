@@ -8,6 +8,7 @@ gen/
 *.cmd
 examen*
 ejercicios*
+repos*
 
 
 # ===========================================================================
@@ -19,7 +20,7 @@ ejercicios*
 /private/*
 /sesiones/sesion*.md
 /sesiones/apuntes/s[0-9][0-9]/
-# ejerciciosTS/*: las soluciones se revelan carpeta a carpeta (sección inferior)
+# ejerciciosTS/*: 
 #/ejerciciosTS/*
 #/ejerciciosRT/*
 #!/ejerciciosTS/_bancop
@@ -160,7 +161,7 @@ sesiones/apuntes/s04/*
 #  >>> SESIÓN 10 <<
 # ===========================================================================
 !sesiones/sesion10.md
-!/repos/02-react-ejemplo-pelis-tailwind/
+#!/repos/02-react-ejemplo-pelis-tailwind/
 !repos/04-react-avanzado/
 !sesiones/apuntes/s10
 
