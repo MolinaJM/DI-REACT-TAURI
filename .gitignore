@@ -22,8 +22,8 @@ examen*
 # ejerciciosTS/*: las soluciones se revelan carpeta a carpeta (sección inferior)
 /ejerciciosTS/*
 /ejerciciosRT/*
-!ejerciciosTS/_bancop
-!ejerciciosRT/_bancop
+!/ejerciciosTS/_bancop
+!/ejerciciosRT/_bancop
 
 # ===========================================================================
 #  >>> SESIÓN 00 <<  
@@ -44,26 +44,26 @@ examen*
 # ===========================================================================
 #  EJERCICIOS DE TYPESCRIPT (catálogo + soluciones)
 # ===========================================================================
-!ejerciciosTS/ejerciciosTS.md
-!ejerciciosTS/datos/
-!ejerciciosTS/01/
-!ejerciciosTS/02/
-!ejerciciosTS/03/
-!ejerciciosTS/04/
-!ejerciciosTS/05/
-!ejerciciosTS/06/
-!ejerciciosTS/07/
-!ejerciciosTS/08/
-!ejerciciosTS/09/
-!ejerciciosTS/10/
-!ejerciciosTS/11/
-!ejerciciosTS/12/
-!ejerciciosTS/13/
-!ejerciciosTS/14/
-!ejerciciosTS/15/
-!ejerciciosTS/16/
-!ejerciciosTS/17/
-!ejerciciosTS/18/
+#!ejerciciosTS/ejerciciosTS.md
+#!ejerciciosTS/datos/
+#!ejerciciosTS/01/
+#!ejerciciosTS/02/
+#!ejerciciosTS/03/
+#!ejerciciosTS/04/
+#!ejerciciosTS/05/
+#!ejerciciosTS/06/
+#!ejerciciosTS/07/
+#!ejerciciosTS/08/
+#!ejerciciosTS/09/
+#!ejerciciosTS/10/
+#!ejerciciosTS/11/
+#!ejerciciosTS/12/
+#!ejerciciosTS/13/
+#!ejerciciosTS/14/
+#!ejerciciosTS/15/
+#!ejerciciosTS/16/
+#!ejerciciosTS/17/
+#!ejerciciosTS/18/
 # !ejerciciosTS/19/
 # !ejerciciosTS/20/
 
@@ -91,14 +91,14 @@ sesiones/apuntes/s03/*
 # ===========================================================================
 #  EJERCICIOS DE REACT (catálogo + soluciones)
 # ===========================================================================
-!ejerciciosRT/ejerciciosRT.md
-!ejerciciosRT/datos/
-!ejerciciosRT/11/
-!ejerciciosRT/12/
-!ejerciciosRT/13/
+#!ejerciciosRT/ejerciciosRT.md
+#!ejerciciosRT/datos/
+#!ejerciciosRT/11/
+#!ejerciciosRT/12/
+#!ejerciciosRT/13/
 #!ejerciciosRT/14/
-!ejerciciosRT/15/
-!ejerciciosRT/16/
+#!ejerciciosRT/15/
+#!ejerciciosRT/16/
 
 # ===========================================================================
 #  >>> SESIÓN 04 <<
@@ -107,16 +107,16 @@ sesiones/apuntes/s03/*
 !sesiones/apuntes/s04/
 sesiones/apuntes/s04/*
 !sesiones/apuntes/s04/11_Que_es_React.md
-!repos/02-react-ejemplo-minimo/
-!repos/02-react-ejemplo-context/   
+#!repos/02-react-ejemplo-minimo/
+#!repos/02-react-ejemplo-context/   
 
 !sesiones/apuntes/s04/12_Tres_Patrones_React.md
-!repos/02-react-componentes/
+#!repos/02-react-componentes/
 
 # 02-react-ejemplo-pelis: ejemplo corriendo del apunte 13, NO se sube al repo
-!/repos/02-react-ejemplo-pelis/
-!/repos/02-react-ejemplo-pelis-api/
-!/repos/02-react-ejemplo-pelis-componentes/
+#!/repos/02-react-ejemplo-pelis/
+#!/repos/02-react-ejemplo-pelis-api/
+#!/repos/02-react-ejemplo-pelis-componentes/
 
 !sesiones/apuntes/s04/13_Tipado_en_React_TS.md
 !sesiones/apuntes/s04/14_React_TS_Cheatsheet.md
