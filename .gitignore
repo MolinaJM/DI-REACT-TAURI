@@ -24,11 +24,8 @@ examen*
 /private/*
 /sesiones/sesion*.md
 /sesiones/apuntes/s[0-9][0-9]/
-/ejerciciosTS/*: 
-/ejerciciosTS/*
-/ejerciciosRT/*
-/ejerciciosTS/_bancop
-/ejerciciosRT/_bancop
+#/ejerciciosTS/_bancop
+#/ejerciciosRT/_bancop
 
 # ===========================================================================
 #  >>> SESIÓN 00 <<  
