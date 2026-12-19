@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Base accesible: foco visible y contraste AA — §S10 usabilidad */
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+  }
+}

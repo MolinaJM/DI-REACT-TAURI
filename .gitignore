@@ -7,12 +7,12 @@ gen/
 *.tsbuildinfo
 *.cmd
 ejercicios*
-repos*
+#repos*
 
-#examen*
+examen*
 examen/examen_0102_DIC_2026________v1
 examen/examen_0304_NOV_2026_______v1
-!examen/examen_1517_DIC_2026_______v1
+examen/examen_1517_DIC_2026_______v1
 
 
 # ===========================================================================
@@ -24,11 +24,11 @@ examen/examen_0304_NOV_2026_______v1
 /private/*
 /sesiones/sesion*.md
 /sesiones/apuntes/s[0-9][0-9]/
-# ejerciciosTS/*: 
-#/ejerciciosTS/*
-#/ejerciciosRT/*
-#!/ejerciciosTS/_bancop
-#!/ejerciciosRT/_bancop
+/ejerciciosTS/*: 
+/ejerciciosTS/*
+/ejerciciosRT/*
+/ejerciciosTS/_bancop
+/ejerciciosRT/_bancop
 
 # ===========================================================================
 #  >>> SESIÓN 00 <<  
@@ -96,14 +96,14 @@ sesiones/apuntes/s03/*
 # ===========================================================================
 #  EJERCICIOS DE REACT (catálogo + soluciones)
 # ===========================================================================
-#!ejerciciosRT/ejerciciosRT.md
-#!ejerciciosRT/datos/
-#!ejerciciosRT/11/
-#!ejerciciosRT/12/
-#!ejerciciosRT/13/
-#!ejerciciosRT/14/
-#!ejerciciosRT/15/
-#!ejerciciosRT/16/
+!ejerciciosRT/ejerciciosRT.md
+!ejerciciosRT/datos/
+!ejerciciosRT/11/
+!ejerciciosRT/12/
+!ejerciciosRT/13/
+!ejerciciosRT/14/
+!ejerciciosRT/15/
+!ejerciciosRT/16/
 
 # ===========================================================================
 #  >>> SESIÓN 04 <<
@@ -112,16 +112,16 @@ sesiones/apuntes/s03/*
 !sesiones/apuntes/s04/
 sesiones/apuntes/s04/*
 !sesiones/apuntes/s04/11_Que_es_React.md
-#!repos/02-react-ejemplo-minimo/
-#!repos/02-react-ejemplo-context/   
+!repos/02-react-ejemplo-minimo/
+!repos/02-react-ejemplo-context/   
 
 !sesiones/apuntes/s04/12_Tres_Patrones_React.md
-#!repos/02-react-componentes/
+!repos/02-react-componentes/
 
 # 02-react-ejemplo-pelis: ejemplo corriendo del apunte 13, NO se sube al repo
-#!/repos/02-react-ejemplo-pelis/
-#!/repos/02-react-ejemplo-pelis-api/
-#!/repos/02-react-ejemplo-pelis-componentes/
+!/repos/02-react-ejemplo-pelis/
+!/repos/02-react-ejemplo-pelis-api/
+!/repos/02-react-ejemplo-pelis-componentes/
 
 !sesiones/apuntes/s04/13_Tipado_en_React_TS.md
 !sesiones/apuntes/s04/14_React_TS_Cheatsheet.md
@@ -165,7 +165,7 @@ sesiones/apuntes/s04/*
 #  >>> SESIÓN 10 <<
 # ===========================================================================
 !sesiones/sesion10.md
-#!/repos/02-react-ejemplo-pelis-tailwind/
+!/repos/02-react-ejemplo-pelis-tailwind/
 !repos/04-react-avanzado/
 !sesiones/apuntes/s10
 
