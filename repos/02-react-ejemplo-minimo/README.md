@@ -45,4 +45,4 @@ A diferencia de `02-react-componentes` (el ejemplo completo de las sesiones S04�
 
 ## Evolución → Tauri
 
-La **misma app en Tauri** vive en [`03-tauri-ejemplo-minimo`](../03-tauri-ejemplo-minimo/): aquí el saludo se crea con estado local de React; allí el nombre viaja a Rust con `invoke()` y el saludo lo devuelve el backend. Compara ambos para ver el puente React ↔ Rust en su forma más pequeña.
+La **misma app en Tauri** vive en [`05-tauri-ejemplo-minimo`](../05-tauri-ejemplo-minimo/): aquí el saludo se crea con estado local de React; allí el nombre viaja a Rust con `invoke()` y el saludo lo devuelve el backend. Compara ambos para ver el puente React ↔ Rust en su forma más pequeña.

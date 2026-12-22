@@ -84,7 +84,7 @@ Para construir una aplicación de escritorio moderna y ligera, se entrelazan her
 
 ## 4. Hoja de Ruta del Curso
 
-**De TypeScript a una aplicación de escritorio multiplataforma.** El curso encadena cuatro bloques (fundamentos → UI → app de escritorio → producto final): primero se aprende TypeScript, con ello se construyen componentes React, sobre esos componentes se monta una app  de escritorio multiplataforma (acceso a BBDD con CRUD) mediante Tauri, y el resultado se cierra con la creación de informes PDF que consumen los datos. Esa App se prueba, documenta y distribuye.
+**De TypeScript a una aplicación de escritorio multiplataforma.** El curso encadena cuatro bloques (fundamentos → UI → app de escritorio → producto final): primero se aprende TypeScript, con ello se construyen componentes React (incluido el estado global con Context/Zustand), sobre esos componentes se montan los extras web — informes PDF que consumen los datos y la batería de pruebas — y el resultado se monta como app de escritorio multiplataforma con Tauri. Esa App se documenta, prueba y distribuye.
 
 ```mermaid
 flowchart TD
@@ -92,12 +92,12 @@ flowchart TD
     TS["✅ S02–S03 · Aprender TypeScript<br/>(tipos · generics · uniones · módulos · async)"]
     REACT["⚛️ S04–S05 · Componentes React<br/>(FC · props · estado · formularios)"]
     CUSTOM["🧩 S06 · Componentes personalizados<br/>(Botones · Modales · Tabla genérica · etc)"]
-    TAURI["🪟 S08 · Tauri como app de escritorio<br/>(ventanas · ciclo de vida · capabilities · ficheros · eventos)"]
-    GLOBAL["🗃️ S07 · Estado global y enrutado<br/>(Context · Zustand · React Router)"]
-    NATIVO["🖥️ S09 · Tauri en el SO<br/>(ficheros nativos · notificaciones · CORS · periféricos)"]
     STYLE["🎨 S10 · Estilización avanzada<br/>(Tailwind · responsive)"]
-    PDF["📄 S11 · Informes PDF<br/>(@react-pdf — beben de los datos)"]
-    TEST["🧪 S12 · Pruebas<br/>(Vitest · Testing Library · Playwright)"]
+    GLOBAL["🗃️ S07 · Estado global y enrutado<br/>(Context · Zustand · React Router)"]
+    PDF["📄 S08 · Informes PDF<br/>(@react-pdf — beben de los datos)"]
+    TEST["🧪 S09 · Pruebas<br/>(Vitest · Testing Library · Playwright)"]
+    TAURI["🪟 S11 · Tauri como app de escritorio<br/>(ventanas · ciclo de vida · capabilities · ficheros · eventos)"]
+    NATIVO["🖥️ S12 · Tauri en el SO<br/>(ficheros nativos · notificaciones · CORS · periféricos)"]
     DIST["📦 S13 · Distribución multiplataforma<br/>(Windows · macOS · Linux)"]
 
     ENV --> TS
@@ -106,12 +106,11 @@ flowchart TD
     CUSTOM --> STYLE
     CUSTOM --> GLOBAL
     STYLE --> GLOBAL
-    GLOBAL --> TAURI
-    TAURI --> NATIVO
-    NATIVO --> PDF
-    STYLE --> PDF
+    GLOBAL --> PDF
     PDF --> TEST
-    TEST --> DIST
+    TEST --> TAURI
+    TAURI --> NATIVO
+    NATIVO --> DIST
 ```
 
 ### Evaluación
@@ -157,11 +156,11 @@ Cada sesión empleará aproximadamente **3 horas** de clase, dedicando el resto 
 | # | RA | Sesion | Titulo | Contenido |
 |---|----|--------|--------|-----------|
 | 7 | RA1 | [S07](sesiones/sesion07.md) | Estado Global (Context · Zustand) y Enrutado | Context API, Zustand, persist, React Router v7 |
-| 8 | RA1 | [S08](sesiones/sesion08.md) | Tauri como app de escritorio | Ventanas y ciclo de vida, capabilities v2, ficheros nativos (dialog/std::fs/base64), eventos IPC, empaquetado local |
-| 9 | RA1 | [S09](sesiones/sesion09.md) | Tauri en el SO: lo que la web no permite | Ficheros reales, CORS evitado con proxy Rust, ventanas, notificaciones/opener; ampliaciones (SQLite offline, keyring, atajos, procesos, periféricos) |
+| 8 | RA5 | 🤖 [S08](sesiones/sesion08.md) | Creación de Informes en PDF con React | @react-pdf/renderer, Document/Page/Text, PDFViewer |
+| 9 | RA6 y RA8 | 🤖 [S09](sesiones/sesion09.md) | Documentación y Pruebas | Vitest, Testing Library, Playwright E2E, ejercicios TS |
 | 10 | RA4 | 🤖 [S10](sesiones/sesion10.md) | Usabilidad. Estilización Avanzada y Diseño de Interfaces con Tailwind CSS | Responsive, grid, hamburger menu, animaciones |
-| 11 | RA5 | 🤖 [S11](sesiones/sesion11.md) | Creación de Informes en PDF con React | @react-pdf/renderer, Document/Page/Text, PDFViewer |
-| 12 | RA6 y RA8 | 🤖 [S12](sesiones/sesion12.md) | Prueba automatizada | Vitest, Testing Library, Playwright E2E, ejercicios TS |
+| 11 | RA1 | [S11](sesiones/sesion11.md) | Tauri como app de escritorio | Ventanas y ciclo de vida, capabilities v2, ficheros nativos (dialog/std::fs/base64), eventos IPC, empaquetado local |
+| 12 | RA1 | [S12](sesiones/sesion12.md) | Tauri en el SO: lo que la web no permite | Ficheros reales, CORS evitado con proxy Rust, ventanas, notificaciones/opener; ampliaciones (SQLite offline, keyring, atajos, procesos, periféricos) |
 | 13 | RA7 | 🤖 [S13](sesiones/sesion13.md) | Distribución Multiplataforma con Tauri | Bundle (tauri.conf.json), instaladores MSI/NSIS, DMG, DEB/RPM/AppImage, GitHub Actions, Updater |
 
 #### Ampliación Proyecto (S14)

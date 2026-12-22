@@ -25,7 +25,7 @@ En esta sesión usamos una versión estilizada de la AppCine del los [apuntes 16
 
 > 📦 **Base AppCine:** la app concreta de s07→s11 es `AppCine`. Aquí (s10) ya trae **Tailwind v4** (`@tailwindcss/vite`, `@import "tailwindcss"`, `styles/global.css`, sin `tailwind.config`/`postcss`), `Record<Variante,string>`, componentes `Boton`/`Spinner`/`Modal`/`TablaGenerica`/`PeliculaCard`, layout `pages/Layout.tsx`, paleta propia (`bg-*`/`text-*`/`rounded-*`, `border-line`, `text-ink-soft`, `accent`…), responsive (`sm:`/`md:`/`lg:`, `flex-wrap`, `grid`, `overflow-x-auto`). **Sobre Tauri** (s08): añadir `@tailwindcss/vite` no cambia `src-tauri`; `frontendDist` `../dist`, `devUrl` `:1420`. Verificar `tsc --noEmit` + `vite build`. (Sesión sobre diseño; en AppCine el hilo s07→s11 sigue.)
 
-Además, veremos parte de un repositorio perteneciente a sesiones posteriores  [`repos/04-react-avanzado`](../repos/04-react-avanzado/)). Es IMPORTANTE señalar que ese repositorio contiene conceptos que aún no se han visto, como `React Router`. Solo lo consultaremos para comprobar el uso de 4 componentes visuales: *NavBar, DashBoard, Badges y Animaciones*.
+Además, veremos parte de un repositorio perteneciente a sesiones posteriores  [`repos/03-react-avanzado`](../repos/03-react-avanzado/)). Es IMPORTANTE señalar que ese repositorio contiene conceptos que aún no se han visto, como `React Router`. Solo lo consultaremos para comprobar el uso de 4 componentes visuales: *NavBar, DashBoard, Badges y Animaciones*.
 
 No cambia la lógica (json-server + `fetch`): solo los estilos.
 
@@ -134,7 +134,7 @@ import "./index.css";
 
 ## Layouts y Diseño con Tailwind
 
-> 📦 **Este componente está en el repositorio:** `repos/04-react-avanzado/src/styles/Dashboard.tsx`
+> 📦 **Este componente está en el repositorio:** `repos/03-react-avanzado/src/styles/Dashboard.tsx`
 
 ```tsx
 function DashboardLayout() {
@@ -176,7 +176,7 @@ export default DashboardLayout;
 
 ## Responsive Design
 
-> 📦 **Este componente está en el repositorio:** `repos/04-react-avanzado/src/styles/Navbar.tsx`
+> 📦 **Este componente está en el repositorio:** `repos/03-react-avanzado/src/styles/Navbar.tsx`
 
 Importante señalar, el menú hamburguesa, solo aparecerá en móviles cuando pasa de lg a md o inferiores (por debajo de 768px). Podemos probarlo con F12 desde el visor de móviles de cualquier navegador. Además, la barra se distribuye de forma flexible, centrando los elementos y justificándolos según ancho disponible (h16*0,25rem fija una altura de 4rem):`flex items-center justify-between h-16`
 
@@ -227,7 +227,7 @@ export default ResponsiveNav;
 
 ## Animaciones y Transiciones
 
-> 📦 **Este componente (y el `Badge` que se usa debajo) está en el repositorio:** `repos/04-react-avanzado/src/styles/Animations.tsx`. Las animaciones `animate-bounce`, `animate-spin` o `transition-opacity`  vienen por defecto en Tailwind.
+> 📦 **Este componente (y el `Badge` que se usa debajo) está en el repositorio:** `repos/03-react-avanzado/src/styles/Animations.tsx`. Las animaciones `animate-bounce`, `animate-spin` o `transition-opacity`  vienen por defecto en Tailwind.
 
 ```tsx
 import { useState } from 'react';

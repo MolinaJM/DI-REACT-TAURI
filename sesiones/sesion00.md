@@ -372,7 +372,7 @@ npx tauri build
 
 `src-tauri/src/lib.rs`:
 
-> 📦 **Este código está en el repositorio:** `repos/03-tauri-ipc-filesystem/src-tauri/src/lib.rs`
+> 📦 **Este código está en el repositorio:** `repos/05-tauri-ipc-filesystem/src-tauri/src/lib.rs`
 
 ```rust
 use std::fs;
